@@ -8,6 +8,14 @@
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.ckh{margin:-2px 0 8px 26px;padding:8px 10px;border-radius:10px;background:#FFF6E5;border:1px solid #F3D7A6;font-size:13px;line-height:1.45;color:#5B4214}
+.ckh b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#B4690E;margin-bottom:2px}
+.ckh.ex{background:#EEF5FF;border-color:#C7DAF7;color:#1D3A66}.ckh.ex b{color:#1F5FB0}
+.rf{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--soft);display:flex;flex-direction:column;gap:8px}
+.rf h3{margin:0;font:700 15px var(--f-disp);color:var(--navy)}
+.rfq{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600}.rfq input{font:inherit;font-weight:400;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.rf small{color:var(--muted)}
+
 .goal{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .goal .gh{display:flex;justify-content:space-between;align-items:baseline}.goal .gh b{font:700 16px var(--f-disp);color:var(--navy)}.goal .gh span{font:700 20px var(--f-disp);color:var(--accent)}
 .gbar{direction:ltr;position:relative;height:16px;border-radius:999px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);margin:4px 0 6px}.gbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#26B8C4,#5C93EC,#9D7BEA)}
@@ -443,7 +451,7 @@ const ROLES=[["fac","Facilitator"],["chk","Checker"],["des","Designer"],["rec","
 const rolesFor=cl=>ROLES;
 /* ---------- drafts: one per group on this device ---------- */
 const blank=(g,cl)=>({v:3,cl:cl||"",g,c:"",col:Array(10).fill(""),r:{fac:"",chk:"",des:"",rec:"",rep:""},h:Array(10).fill(""),z:Array(10).fill(""),f:Array(10).fill(""),hh:Array(10).fill(""),
- rng:{w:"",a:""},nb:[{x:"",y:"",w:"",a:""},{x:"",y:"",w:"",a:""}],fr:{},exp:"",t2:{w:"",a:""},ok4:Array(10).fill(""),nf:Array(10).fill(""),nh:Array(10).fill(""),iq:{s1:"",s2:""},nl:{dot:"",dir:""},ap:{s1:"",f:""}});
+ rng:{w:"",a:""},nb:[{x:"",y:"",w:"",a:""},{x:"",y:"",w:"",a:""}],fr:{},exp:"",t2:{w:"",a:""},ok4:Array(10).fill(""),nf:Array(10).fill(""),nh:Array(10).fill(""),iq:{s1:"",s2:""},nl:{dot:"",dir:""},ap:{s1:"",f:""},ev:{},rf:{}});
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const dkey=(cl,g)=>"c2040-"+cl+"-g"+g;
 function loadDraft(cl,g){const s=store.get(dkey(cl,g));const d=blank(g,cl);if(s&&s.g===g&&s.cl===cl&&s.v===3){for(const k in d)if(s[k]!=null)d[k]=s[k]}
@@ -685,6 +693,7 @@ function renderMine(){const p=$("#pane-mine");p.innerHTML="";
    el("div",{class:"wrow"},el("span",{class:"wl"},"Airport tower"),el("label",{class:"mini grow"},"3f + 4 = 31 becomes",inp("ap1",D.ap.s1,v=>D.ap.s1=v,{placeholder:"3f = …"})),el("label",{class:"mini"},"f =",inp("apf",D.ap.f,v=>D.ap.f=v,{inputmode:"numeric"}))),
    el("p",{class:"hint"},"On each building: tap ✓ allowed or ✗ too tall. Redesign every ✗ building: new floors and its new height.")))}
  p.append(el("div",{id:"chk",class:"chk"}));
+ if(EVS.includes(station))p.append(rfBox(station));
  p.append(el("div",{class:"send"},el("div",{},el("b",{id:"sendtitle"},"Send this station to the teacher"),el("small",{id:"sendhint"},"")),el("div",{class:"ctl"},el("button",{class:"btn ghost",id:"draftbtn",onclick:()=>showCode(false)},"Draft code"),el("button",{class:"btn orange",id:"finbtn",onclick:()=>showCode(true)},"Final code"))),el("div",{id:"codebox"}),
   el("div",{class:"ctl"},el("button",{class:"btn ghost sm",onclick:e=>{if(e.target.dataset.sure!=="1"){e.target.dataset.sure="1";e.target.textContent="Tap again to clear "+tname(D.g);return}D=blank(D.g,D.cl);save();applyWorld("mine");dirty=true;renderMine()}},"Start this district again")));
  refresh()}
@@ -760,11 +769,53 @@ function fieldFb(d){if(!d)return;const g=d.g,res=RESV[g]||[];const names=[...Arr
    else if(!/3\s*[(×x*]/i.test(String(t.w)))mark("t2w","bad","Show the substitution, e.g. 3(13)");else if(v!==want)mark("t2w","bad","Use the floors of your two tallest buildings");else mark("t2w","ok")}
   if(blankv(t.a)||want==null)mark("t2a");else mark("t2a",num(t.a)===want?"ok":"bad","Not the total yet: work out your substitution")}}
 function started(d,n){if(n===4)return (d.ok4||[]).some(Boolean)||!blankv((d.iq||{}).s1)||!!(d.nl||{}).dot||!blankv((d.ap||{}).s1);if(n===1)return d.h.some(v=>!blankv(v))||(d.nb||[]).some(x=>x.x||x.y||!blankv(x.w)||!blankv(x.a))||!blankv(d.rng&&d.rng.w);if(n===2)return d.z.some(Boolean);return d.f.some(v=>!blankv(v))||!blankv(d.exp)}
-function refresh(){const box=$("#chk");if(!box||!D)return;const c=checks(D);fieldFb(D);const stt=started(D,station);box.innerHTML="";box.append(el("h3",{},`Station ${station} checks`),...c[station].map(([ok,t])=>el("div",{class:"ck"+(ok?" ok":stt?" bad":"")},el("span",{},ok?"✓":stt?"✗":"•"),t)));
+
+/* ---------- pilot evidence: attempts, hints, reflections (Stations 3 and 4) ---------- */
+const EVS=[3,4];
+function evFilled(d,u){const Z=d.z,F=d.f.map(num),bl=[];for(let k=0;k<10;k++)if(Z[k]==="H"||Z[k]==="S")bl.push(k);
+ const has=v=>!blankv(v);
+ if(u===3){const fl=bl.length>0&&bl.every(k=>has(d.f[k]));return[fl,fl,fl&&bl.every(k=>has(d.hh[k])),has(d.exp),has(d.t2&&d.t2.w)&&has(d.t2&&d.t2.a)]}
+ if(u===4){const iq=d.iq||{},nl=d.nl||{},ap=d.ap||{},ok4=d.ok4||[];const blF=bl.filter(k=>F[k]!=null);const marked=blF.length>0&&blF.every(k=>has(ok4[k]));
+  const tall=blF.filter(k=>F[k]>12);return[has(iq.s1)&&has(iq.s2),has(nl.dot)&&has(nl.dir),marked,marked&&tall.every(k=>has((d.nf||[])[k])),marked&&tall.every(k=>has((d.nf||[])[k])&&has((d.nh||[])[k])),has(ap.s1)&&has(ap.f)]}
+ return[]}
+const EVF={3:[["f"],["f"],["f","hh"],["exp"],["t2","f"]],4:[["iq"],["nl"],["ok4"],["nf"],["nf","nh"],["ap"]]};
+const HINTS={3:[
+ ["Check each building's zone: housing can have 2 to 6 floors, shops 4 to 14.","Look at every H and S tile. Is each floor count inside the range for its zone?","Worked example (not your district): a housing tile with 8 floors is too many, so change it to 6 or fewer. A shop with 3 floors is too few, so give it at least 4."],
+ ["One of your shops must be a tower with 13 or 14 floors.","Choose one S tile and give it 13 or 14 floors.","Worked example (not your district): the shop on C1 gets 14 floors, so it becomes the district's tower."],
+ ["Have you included the 4-metre base? Every height is h = 3f + 4.","Multiply the floors by 3 first, then add 4.","Worked example (not your district): 7 floors → 3 × 7 + 4 = 21 + 4 = 25 m."],
+ ["Collect like terms: the two f-terms stay as they are, and the numbers add together.","3f₁ and 3f₂ are different floors, so they cannot be combined. What do 4 + 4 make?","Worked example (different letters): (2a + 5) + (2b + 5) = 2a + 2b + 10."],
+ ["Use the floor counts of your two tallest buildings.","Write it with brackets, 3(f₁) + 3(f₂) + 8, then work it out.","Worked example (not your district): floors 10 and 6 → 3(10) + 3(6) + 8 = 30 + 18 + 8 = 56 m."]],
+4:[
+ ["Start from 3f + 4 ≤ 40. What do you do to both sides to remove the + 4?","You have removed the 4. What operation undoes × 3? Do it to both sides.","Worked example (different numbers): 2f + 6 ≤ 20 → 2f ≤ 14 → f ≤ 7."],
+ ["≤ means 12 itself is allowed. Should the dot be open or closed?","f ≤ 12 means 12 and every number smaller. Which way are the smaller numbers?","Worked example (different numbers): x ≤ 5 → a closed dot at 5, shaded to the left."],
+ ["A building is allowed when its floors are 12 or fewer.","Compare each building's floors with 12: 12 is allowed, 13 is too tall.","Worked example (not your district): 11 floors → ✓ allowed. 14 floors → ✗ too tall."],
+ ["Every too-tall building needs a new floor count of 12 or fewer.","Keep the zone rule too: housing at least 2 floors, shops at least 4.","Worked example (not your district): a 14-floor shop → redesign it with 12 floors."],
+ ["Use h = 3f + 4 with the new floor count.","Multiply the new floors by 3, then add the 4-metre base. The result must be 40 m or less.","Worked example (not your district): 11 floors → 3 × 11 + 4 = 37 m."],
+ ["Write the equation first: 3f + 4 = 31. What do you remove first?","You have removed the 4. Now undo the × 3 on both sides.","Worked example (different numbers): 3f + 4 = 25 → 3f = 21 → f = 7."]]};
+let evT=null;
+function evGet(u){D.ev=D.ev||{};return D.ev[u]=D.ev[u]||{f:[],n:[],x:[],h:[],s:[]}}
+function evTick(){evT=null;if(!D||!EVS.includes(station))return;const u=station,c=checks(D)[u],fl=evFilled(D,u),e=evGet(u);let ch=false;
+ c.forEach(([ok,t],i)=>{if(!fl[i])return;const sig=JSON.stringify((EVF[u][i]||[]).map(k=>D[k]))+"|"+t;
+  if(ok){if(e.f[i]==null){e.f[i]=1;ch=true}else if((e.n[i]||0)>0&&!e.x[i]){e.x[i]=1;ch=true}}
+  else{if(e.f[i]==null){e.f[i]=0;ch=true}if(e.s[i]!==sig){e.n[i]=(e.n[i]||0)+1;e.s[i]=sig;ch=true}}});
+ if(ch){save();refresh()}}
+function evSchedule(){if(evT)clearTimeout(evT);evT=setTimeout(evTick,1400)}
+function evHint(u,i,ok){if(ok||!D||!EVS.includes(u))return null;const e=(D.ev||{})[u];const n=e?(e.n[i]||0):0;if(!n)return null;
+ const lv=Math.min(n,3),h=(HINTS[u]||[])[i];if(!h)return null;if((e.h[i]||0)<lv){e.h[i]=lv;save()}
+ return el("div",{class:"ckh"+(lv===3?" ex":"")},el("b",{},lv===3?"Worked example":"Hint "+lv),h[lv-1])}
+function evPack(u){const e=(D.ev||{})[u];if(!e)return null;const t=a=>[...Array(Math.max(a.length,0))].map((_,i)=>a[i]==null?null:a[i]);return{f:t(e.f),n:t(e.n),x:t(e.x),h:t(e.h)}}
+function rfBox(u){D.rf=D.rf||{};const r=D.rf[u]=D.rf[u]||{d:"",c:"",s:""};
+ const q=(k,lab,ph)=>el("label",{class:"rfq"},el("span",{},lab),el("input",{value:r[k],maxlength:"160",placeholder:ph,oninput:ev=>{r[k]=ev.target.value;save()}}));
+ return el("div",{class:"rf"},el("h3",{},"Team reflection (one short line each)"),
+  q("d","What mathematical decision did your team make?","e.g. We chose … floors because …"),
+  q("c","What was the main challenge?","e.g. At first we forgot …"),
+  q("s","How did your team solve it?","e.g. We checked it by …"),
+  el("small",{},"Optional, but your teacher uses these to see how your team thinks. Please don't write anyone's name."))}
+function refresh(){const box=$("#chk");if(!box||!D)return;const c=checks(D);fieldFb(D);const stt=started(D,station);box.innerHTML="";box.append(el("h3",{},`Station ${station} checks`),...c[station].flatMap(([ok,t],i)=>{const row=el("div",{class:"ck"+(ok?" ok":stt?" bad":"")},el("span",{},ok?"✓":stt?"✗":"•"),t);const hn=stt?evHint(station,i,ok):null;return hn?[row,hn]:[row]}));evSchedule();
  document.querySelectorAll(".stb").forEach((b,i)=>{const n=i+1,ok=c[n].length&&c[n].every(x=>x[0]);const it=b.querySelector("i");it.className=ok?"ok":"";it.textContent=ok?"✓ done":`${c[n].filter(x=>x[0]).length}/${c[n].length}`});
  const ok=c[station].filter(x=>x[0]).length,tot=c[station].length;const fb=$("#finbtn");if(fb){fb.disabled=ok<tot;fb.title=ok<tot?"All checks in this station must pass first":""}const stl=$("#sendtitle");if(stl)stl.textContent=`Send Station ${station} (A${station} · ${LNAME[station]}) to the teacher`;
  renderBadges(c);renderHUD();const sh=$("#sendhint");if(sh)sh.textContent=ok<tot?`Station ${station}: ${ok} of ${tot} checks pass. The final A${station} code unlocks when all ${tot} pass.`:`Station ${station}: all ${tot} checks pass. Send your final A${station} code.`}
-const enc=(o0,fin,u)=>{let o=o0;if(u){o={v:4,u,cl:o0.cl,g:o0.g,c:o0.c,r:o0.r};LAYF[u].forEach(k=>o[k]=o0[k]);if(u>=3)o.z=o0.z;if(u===4){o.f=o0.f;o.hh=o0.hh}}return "C2040-"+o.cl+"-G"+o.g+"-"+(u?"A"+u+"-":"")+(fin?"F":"D")+"-"+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const enc=(o0,fin,u)=>{let o=o0;if(u){o={v:4,u,cl:o0.cl,g:o0.g,c:o0.c,r:o0.r};LAYF[u].forEach(k=>o[k]=o0[k]);if(u>=3)o.z=o0.z;if(u===4){o.f=o0.f;o.hh=o0.hh}if(EVS.includes(u)&&o0===D){const ea=evPack(u);if(ea)o.ea=ea;const r=(o0.rf||{})[u];if(r&&(r.d||r.c||r.s))o.rx={d:String(r.d).slice(0,160),c:String(r.c).slice(0,160),s:String(r.s).slice(0,160)}}}return "C2040-"+o.cl+"-G"+o.g+"-"+(u?"A"+u+"-":"")+(fin?"F":"D")+"-"+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 const dec=s=>{const m0=s.trim().match(/^C2040-(7[A-H])-G([1-6])-(?:A([1-4])-)?([DF])-([A-Za-z0-9_-]+)$/);if(!m0)return null;const u=m0[3]?+m0[3]:0;const m=[m0[0],m0[1],m0[2],m0[4],m0[5]];if(!CLASSES[m[1]]||+m[2]>CLASSES[m[1]])return null;try{let b=m[4].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const o=JSON.parse(decodeURIComponent(escape(atob(b))));
   if(!o||o.g!==+m[2]||o.cl!==m[1])return null;if(u){if(o.u!==u)return null;for(const k of LAYF[u])if(o[k]==null)return null}else if(!Array.isArray(o.h)||o.h.length!==10||!Array.isArray(o.z)||!Array.isArray(o.f))return null;
   const d=blank(o.g,m[1]);for(const k in d)if(o[k]!=null)d[k]=o[k];d.cl=m[1];d.c=String(d.c||"").slice(0,40);return{d,u,claimed:m[3]==="F"}}catch(e){return null}};
