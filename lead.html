@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12343F">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="City 2040">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACB0lEQVR4Xu3bMUrDYBiAYSvODr2GHbuIQ0+i4C7Yoyi4F+pZxAvoRTyAeAEDfSMJtTzP3DQ/4e/7pZAsluvNGfzm3GVhiM2BzUGnHCgHnXKgHHTKgXLQKQfKQaccKAedcqAcdMqBctApB8pBpxwoB51yoBx0yoFy0CkHykGnHCgHnXKgHHTKgXLQKQfKQaccKAedcqAcdBf9kGN3e/cy5xJf9w9znm5OxgrGCp1yoBx0yoFy0CkHykGnHCgHnXKgHHTKgXLQKQfKQaccKAedcqAcdMqBctApB8pBpxwoB51yoBx0ysGgE3zL/ni8fX1PvZibywl/3hN+Nf+dzYEbUjrlQDnolAPloFMOlINOOVAOOuVAOeiUA+WgUw6Ug045UA66CZ8hfd9e9fUc6vrp89CPMpaxgrFCpxwoB51yoBx0yoFy0CkHykGnHCgHnXKgHHTKgXLQKQfKQaccKAedcqAcdMqBctApB8pBpxwoB51yoBx0yoFy0CkHykGnHCgHnXKgHHTKgXLQKQfKQaccKAedcqAcdMqBctApB8pBpxwoB51yoBx0yoFy0CkHykGnHAxaLNeb0ZfnY/c4+lhms7p/Hncu5cA9B51yoBx0yoFy0P3pryynzVjBWKFTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUA+WgUw6Ug045UA66H6anDvtQYHSZAAAAAElFTkSuQmCC">
+<title>City 2040 Lead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a planner's control room in your pocket: proud of the students' cities, quick to show who needs help.
+   IDEA: a scale model on a planning table: each class city is rebuilt live, tile by tile, from the City page.
+   PICTURE: the isometric class city (terrain, lake, towers) filling the sky band; on League, a skyline race of six towers.
+   COLOUR and TYPE: desert sky to sand, petrol ink, the City page zone colours, school red as the only accent; Unbounded + Figtree.
+   LAYOUT: phone first; full-bleed model, districts laid out in the same 2 x 3 order as the map, bottom tab bar. */
+:root{color-scheme:light dark;
+--sky1:light-dark(#8FCBD8,#0B2A35);--sky2:light-dark(#E9F5F2,#1C4350);--sand:light-dark(#E6D3AE,#4A3F2C);--sandD:light-dark(#C9AE7F,#3A3122);--sandE:light-dark(#A88C5E,#2C2519);
+--bg:light-dark(#F7FAF9,#0F1E24);--card:light-dark(#FFFFFF,#16282F);--ink:light-dark(#12343F,#E8F1F2);--mut:light-dark(#557079,#9DB4BA);--line:light-dark(#DCE7E8,#26404A);
+--red:#D7263D;--ok:light-dark(#1F8A5B,#4CC38A);--warn:light-dark(#C27C0E,#F2B44B);--off:light-dark(#DCE4E5,#2B434C);
+--H:#D9A46A;--P:#7FB069;--S:#6F92D3;--U:#9C8CC6;--W:#3C8DC4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+h1,h2,.disp{font-family:Unbounded,Figtree,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:20px;margin:30px 0 12px;scroll-margin-top:80px}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.mut{color:var(--mut)}.sm{font-size:14px}
+section{display:none}section.on{display:block}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* class switcher */
+.plates{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:calc(10px + env(safe-area-inset-top)) max(4vw,16px) 10px;position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--sky1) 92%,transparent);backdrop-filter:blur(8px)}
+.plate{flex:none;height:44px;min-width:56px;padding:0 14px;border-radius:12px;border:0;background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);font:700 15px Unbounded,sans-serif;cursor:pointer}
+.plate[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.plate small{display:block;font:600 11px Figtree,system-ui,sans-serif;opacity:.75;margin-top:-1px}
+
+/* the model */
+.stage{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 78%);padding:4px 0 18px;overflow:hidden;touch-action:pan-y}
+.stage svg.city{display:block;width:100%;height:clamp(250px,52vh,470px)}
+.sun{position:absolute;right:12%;top:8%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,light-dark(#FFF4D6,#D9E6EA) 0 40%,transparent 70%);opacity:.8;pointer-events:none}
+.badge{z-index:2;position:absolute;right:max(4vw,16px);top:10px;background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;display:flex;gap:7px;align-items:center;box-shadow:0 1px 0 var(--line)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.title{position:absolute;left:max(4vw,16px);bottom:16px;pointer-events:none}
+.title .disp{font-size:clamp(54px,15vw,96px);font-weight:800;color:var(--ink);opacity:.92}
+.title p{font-weight:600;margin-top:4px;max-width:20ch}
+.nav{position:absolute;bottom:18px;right:max(4vw,16px);display:flex;gap:8px}
+.nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 1px 0 var(--line)}
+.dl{font:700 11px Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sky2);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.bld{transform-box:fill-box;transform-origin:50% 100%;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.dim{opacity:.22;filter:saturate(.3);transition:opacity .25s}
+@media(prefers-reduced-motion:reduce){.bld{animation:none}.dim{transition:none}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:12px 0 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* districts in map order */
+.districts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dist{background:var(--card);border-radius:18px;padding:14px;border:2px solid transparent;cursor:pointer;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+.dist[aria-pressed=true]{border-color:var(--ink)}
+.dist .tn{font:700 13px Unbounded,sans-serif;line-height:1.2}
+.dist .tt{font-size:12px;color:var(--mut);font-weight:600}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.track span{height:8px;border-radius:4px;background:var(--off)}
+.track .g{background:var(--ok)}.track .a{background:repeating-linear-gradient(135deg,var(--warn) 0 4px,color-mix(in srgb,var(--warn) 55%,#fff) 4px 7px)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;font-size:10.5px;color:var(--mut);font-weight:600;margin-top:-4px}
+.nextup{font-size:13px;font-weight:700;color:var(--warn)}.why{font-size:12.5px;color:var(--mut);line-height:1.35}.done{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#fff;background:var(--ok);border-radius:8px;padding:3px 9px;width:fit-content}
+.okline{font-size:13px;color:var(--ok);font-weight:600}
+.open{background:repeating-linear-gradient(45deg,transparent 0 8px,color-mix(in srgb,var(--sand) 45%,transparent) 8px 16px),var(--card);color:var(--mut);cursor:default}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.summary div{background:var(--card);border-radius:16px;padding:10px}.summary b{display:block;font:800 clamp(18px,5.4vw,28px) Unbounded,sans-serif;white-space:nowrap}.summary span{font-size:13px;color:var(--mut);font-weight:600}
+
+/* today */
+.notice{background:var(--ink);color:var(--bg);border-radius:24px;padding:22px;margin-top:16px;position:relative;overflow:hidden}
+.notice .when{font-weight:600;opacity:.8}
+.notice h1{font-size:clamp(28px,7.5vw,44px);margin:8px 0 14px}
+.count{display:flex;align-items:baseline;gap:8px}.count b{font:800 64px/1 Unbounded,sans-serif;color:light-dark(#FF6B7D,#FF6B7D)}.count span{font-weight:600}
+.notice svg{position:absolute;right:-10px;bottom:-6px;width:150px;opacity:.22}
+.lanes{display:grid;gap:10px}
+.lane{background:var(--card);border-radius:18px;padding:14px}
+.lane h3{margin:0 0 4px;font:700 15px Unbounded,sans-serif;display:flex;align-items:center;gap:8px}.lane h3 i{width:12px;height:12px;border-radius:4px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tchip{min-height:40px;font:700 14px Figtree,system-ui,sans-serif;padding:0 12px;border-radius:10px;border:0;color:var(--ink);background:color-mix(in srgb,var(--lc) 18%,var(--card));box-shadow:inset 3px 0 0 var(--lc);cursor:pointer}
+.alert{background:var(--card);border-radius:16px;margin:8px 0}.alert summary{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none;min-height:48px}.alert summary::-webkit-details-marker{display:none}.alert summary:after{content:'+';font:700 18px Figtree,system-ui,sans-serif;color:var(--mut)}.alert[open] summary:after{content:'–'}.alert p{padding:0 14px 12px;color:var(--mut);font-size:14px}.ic{display:inline-flex;flex-wrap:wrap;gap:4px}.ic span{font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;background:color-mix(in srgb,var(--warn) 20%,var(--card));color:var(--ink)}
+.alert b{font:700 13px Unbounded,sans-serif;background:var(--red);color:#fff;border-radius:8px;padding:4px 7px;height:fit-content}
+
+/* league */
+.race{background:linear-gradient(var(--sky1),var(--sky2));border-radius:24px;padding:12px 8px 0;margin-top:14px;overflow:hidden}
+.race svg{display:block;width:100%;height:auto}
+.rt{font:800 15px Unbounded,sans-serif;fill:var(--ink)}.rp{font:700 13px Figtree,system-ui,sans-serif;fill:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--mut);font-weight:600}
+.box{background:var(--card);border-radius:18px;padding:6px 14px}.scroll{overflow-x:auto}
+.low{color:var(--red);font-weight:700}
+
+/* calendar road */
+.road{position:relative;margin-top:14px;padding-left:34px}
+.road:before{content:"";position:absolute;left:12px;top:6px;bottom:6px;width:6px;border-radius:3px;background:var(--ink);opacity:.85}
+.stop{position:relative;padding:10px 0 14px}
+.stop:before{content:"";position:absolute;left:-28px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.stop.past{opacity:.5}.stop.past:before{background:var(--ink)}
+.stop.next:before{opacity:0;background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 22%,transparent)}
+.stop .d{font:700 14px Unbounded,sans-serif}.car{position:absolute;left:-44px;top:4px;width:40px;height:22px}.goal{background:var(--ink);color:var(--bg);border-radius:20px;padding:16px 18px;margin-top:14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.goal b{font:800 40px/1 Unbounded,sans-serif;color:#FF6B7D}.stop .w{font-size:16px}
+.tag{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.here{font-size:13px;font-weight:700;color:var(--red)}
+
+/* scores */
+select,input{font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;height:46px;padding:0 12px;width:100%}
+.lbl{font-size:13px;color:var(--mut);font-weight:600;margin:10px 0 4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scard{background:var(--card);border-radius:18px;padding:14px;margin:10px 0}
+.scard h3{margin:0;font:700 15px Unbounded,sans-serif}
+.seg{display:flex;gap:5px}.seg button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Figtree,system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{height:48px;border:0;border-radius:14px;background:var(--red);color:#fff;font:700 16px Figtree,system-ui,sans-serif;padding:0 20px;cursor:pointer;margin-top:12px}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 8px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:700;min-height:58px}
+.tabs svg{width:24px;height:24px}.tabs a.on{color:var(--ink)}.tabs a.on svg{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}.toast.on{opacity:1}
+@media(min-width:760px){.districts{grid-template-columns:repeat(2,minmax(0,1fr))}.lanes{grid-template-columns:repeat(3,1fr)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}}
+</style></head><body>
+<nav class="plates" id="plates" aria-label="Class"></nav>
+
+<section id="city">
+  <div class="stage" id="stage">
+    <div class="sun"></div>
+    <div class="badge" id="badge"><i></i><span>City page</span></div>
+    <svg class="city" id="model" role="img" aria-label="3D model of the class city"></svg>
+    <div class="title"><div class="disp" id="ctitle">7D</div><p id="csub"></p></div>
+    <div class="nav"><button type="button" id="prev" aria-label="Previous class">‹</button><button type="button" id="next" aria-label="Next class">›</button></div>
+  </div>
+  <div class="wrap">
+    <div class="legend"><span><i style="background:var(--H)"></i>Housing</span><span><i style="background:var(--S)"></i>Shops</span><span><i style="background:var(--P)"></i>Parks</span><span><i style="background:var(--U)"></i>Utilities</span><span><i style="background:var(--W)"></i>Lake</span><span><i style="background:var(--sand)"></i>No zone yet</span></div>
+    <div class="summary" id="csum"></div>
+    <h2>Districts</h2>
+    <p class="sm mut" style="margin:-6px 0 12px">Laid out as on the map. The four bars are the stations, in order: terrain, zones, buildings, city rules. Tap a district to find it on the model.</p>
+    <div class="districts" id="dists"></div>
+  </div>
+</section>
+
+<section id="today">
+  <div class="wrap">
+    <div class="notice" id="notice"></div>
+    <h2>Monday's lanes</h2>
+    <div class="lanes" id="lanes"></div>
+    <h2>Needs your eye</h2>
+    <div id="alerts"></div>
+  </div>
+</section>
+
+<section id="league">
+  <div class="wrap">
+    <h2 style="margin-top:20px">Skyline race</h2>
+    <p class="sm mut">Each floor is 10 League points. After the Founding Sprint.</p>
+    <div class="race"><svg id="race" viewBox="0 0 360 250" role="img" aria-label="League points by class"></svg></div>
+    <h2>Project marks by class</h2>
+    <p class="sm mut" style="margin:-6px 0 10px">Average student mark out of 10. Red: below 5. No names are shown.</p>
+    <div class="box scroll"><table id="ctable"></table></div>
+    <h2>Team marks</h2>
+    <div class="box scroll"><table id="ttable"></table></div>
+    <p class="sm mut" style="margin-top:8px" id="tnote"></p>
+  </div>
+</section>
+
+<section id="calendar">
+  <div class="wrap">
+    <h2 style="margin-top:20px">The road to the Grand Opening</h2>
+    <p class="sm mut">Term 1 project: the Sprint (A1 to A3), A4 and A5.</p>
+    <div class="goal" id="goal"></div>
+    <div class="road" id="road"></div>
+  </div>
+</section>
+
+<section id="scores">
+  <div class="wrap">
+    <h2 style="margin-top:20px">Team scores</h2>
+    <p class="sm mut" id="ewho"></p>
+    <div id="eform" hidden>
+      <div class="pair"><div><div class="lbl">Assignment</div><select id="ea"></select></div><div><div class="lbl">Class</div><select id="ec"></select></div></div>
+      <div id="erows"></div>
+    </div>
+    <h2>Saved so far</h2>
+    <div class="box scroll" id="esaved"><p class="mut" style="padding:10px 0">No scores saved yet.</p></div>
+    <button class="btn" id="ecopy" type="button">Copy for the Mark Tracker</button>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Sections">
+<a href="#city" data-t="city"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18M5 21V10l5-3v14M10 21V4l6 3v14M16 21v-9l3 2v7"/></svg>Cities</a>
+<a href="#today" data-t="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</a>
+<a href="#league" data-t="league"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V11h4v10M10 21V5h4v16M16 21v-7h4v7"/></svg>League</a>
+<a href="#calendar" data-t="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3c0 6 10 6 10 12s-10 3-10 6"/><circle cx="7" cy="3" r="1.5"/><circle cx="7" cy="21" r="1.5"/></svg>Road</a>
+<a href="#scores" data-t="scores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Scores</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script type="application/json" id="snap">{"updated":1795418198305,"city":{"7A":{"1":{"g":1,"h":["-30 ","-10","10","30","50","-10","10","30","50","30"],"z":["H","P","U","U","S","P","H","U","U","S"],"f":["6","5","4","14","14","","6","13","","9"],"hh":["22","19","16","46","46","","22","43","","31"],"nb":[{"x":"A1","y":"B1","w":"-30--10","a":"20"},{"x":"C1","y":"D1","w":"10-30","a":"20"}],"rng":{"w":"50--30","a":"80"},"fr":{"H":{"fr":"1/5","dec":"0.2"},"P":{"fr":"1/5","dec":"0.2"},"S":{"fr":"1/5","dec":"0.2"},"U":{"fr":"2/5","dec":"0.4"},"W":{"fr":"","dec":""}},"exp":"3f1+3f2+8","t2":{"w":"3(14)+3(9)+8","a":"77"},"L":{"1":{"p":"6/6","fin":true,"at":1794992866547},"2":{"p":"7/7","fin":true,"at":1794992866547},"3":{"p":"5/5","fin":true,"at":1794992866548}}},"2":{"g":2,"h":["-2","0","0","10","0","-5","0","0","0","0"],"z":["P","S","H","P","H","S","H","U","H","U"],"f":["","13","5","","4","11","6","","6",""],"hh":["","43","19","","16","37","22","","22",""],"nb":[{"x":"F1","y":"F2","w":"-2 - (-5)","a":"3"},{"x":"I1","y":"H1","w":"10 - 0","a":"10"}],"rng":{"w":"10 - (-5)","a":"15"},"fr":{"W":{"fr":"1/5","dec":"0.2"},"P":{"fr":"1/5","dec":"0.2"},"H":{"fr":"2/5","dec":"0.4"},"U":{"fr":"1/5","dec":"0.2"},"S":{"fr":"1/5","dec":"0.2"}},"exp":"3f1 + 3f2 + 8","t2":{"w":"3(13) + 3(11) + 8","a":"80"},"ok4":["","N","Y","","Y","Y","Y","","Y",""],"nf":["","12","","","","","6","","",""],"nh":["","40","","","","","22","","",""],"iq":{"s1":"3f \u003c= 36","s2":"f \u003c= 12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f = 27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1794991169523},"2":{"p":"7/7","fin":true,"at":1794991169523},"3":{"p":"5/5","fin":true,"at":1794991169523},"4":{"p":"6/6","fin":true,"at":1794991169523}}},"3":{"g":3,"h":["-10","10","-10","10","10","10","30","10","30","20"],"z":["","","","","","","","","",""],"f":["","","","","","","","","",""],"hh":["","","","","","","","","",""],"nb":[{"x":"C3","y":"D3","w":"10-30","a":"20"},{"x":"C4","y":"D4","w":"10-30","a":"20"}],"rng":{"w":"30--10","a":"40"},"fr":{},"exp":"","t2":{"w":"","a":""},"ok4":["","","","","","","","","",""],"nf":["","","","","","","","","",""],"nh":["","","","","","","","","",""],"iq":{"s1":"","s2":""},"nl":{"dot":"","dir":""},"ap":{"s1":"","f":""},"L":{"1":{"p":"6/6","fin":true,"at":1795079109950}}},"4":{"g":4,"h":["","","","","","","","","",""],"z":["H","H","S","S","H","S","H","U","P","S"],"f":["6","6","14","14","6","14","6","","","14"],"hh":["22","22","46","46","22","46","22","","","46"],"nb":[{"x":"","y":"","w":"","a":""},{"x":"","y":"","w":"","a":""}],"rng":{"w":"","a":""},"fr":{},"exp":"","t2":{"w":"","a":""},"ok4":["Y","Y","N","N","Y","N","Y","","","N"],"nf":["","","12","12","","12","","","","12"],"nh":["","","40","40","","40","","","","40"],"iq":{"s1":"3f≤36","s2":"f≤12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f=27","f":"9"},"L":{"4":{"p":"6/6","fin":true,"at":1795079109950}}}},"7B":{"1":{"g":1,"h":["","","","","","","","","",""],"z":["H","H","P","U","U","U","U","U","U","S"],"f":["","","","","","","","","",""],"hh":["","","","","","","","","",""],"nb":[{"x":"","y":"","w":"","a":""},{"x":"","y":"","w":"","a":""}],"rng":{"w":"","a":""},"fr":{"H":{"fr":"1/5","dec":"0.2"},"U":{"fr":"3/5","dec":"0.6"},"P":{"fr":"1/10","dec":"0.1"},"S":{"fr":"1/10","dec":"0.1"},"W":{"fr":"","dec":""}},"exp":"","t2":{"w":"","a":""},"ok4":["","","","","","","","","",""],"nf":["","","","","","","","","",""],"nh":["","","","","","","","","",""],"iq":{"s1":"","s2":""},"nl":{"dot":"","dir":""},"ap":{"s1":"","f":""},"L":{"2":{"p":"7/7","fin":true,"at":1794926829189}}},"5":{"g":5,"h":["-9","-1","2","2","1","-9","-10","2","1","2"],"z":["W","P","H","S","U","W","W","S","H","H"],"f":["","","6","13","13","","","14","6","6"],"hh":["","","22","43","","","","46","22","22"],"nb":[{"x":"C5","y":"B5","w":"2-(-1)","a":"3"},{"x":"C6","y":"D6","w":"2-1","a":"1"}],"rng":{"w":"2-(-10)","a":"12"},"fr":{"H":{"fr":"3/10","dec":"0.3"},"U":{"fr":"1/10","dec":"0.1"},"W":{"fr":"3/10","dec":"0.3"},"P":{"fr":"1/10","dec":"0.1"},"S":{"fr":"1/5","dec":"0.2"}},"exp":"3f1+3f2+8","t2":{"w":"3(13)+3(14)+8","a":"89"},"L":{"1":{"p":"6/6","fin":true,"at":1794409902444},"2":{"p":"8/8","fin":true,"at":1794409902444},"3":{"p":"5/5","fin":true,"at":1794409902445}}}},"7C":{},"7D":{"2":{"g":2,"h":["-2","0","3","5","8","-3","0","3","6","7"],"z":["","","","","","","","","",""],"f":["","","","","","","","","",""],"hh":["","","","","","","","","",""],"nb":[{"x":"I1","y":"J1","w":"5-8","a":"3"},{"x":"J1","y":"J2","w":"5-6","a":"1"}],"rng":{"w":"8-(-3)","a":"11"},"fr":{},"exp":"","t2":{"w":"","a":""},"ok4":["","","","","","","","","",""],"nf":["","","","","","","","","",""],"nh":["","","","","","","","","",""],"iq":{"s1":"","s2":""},"nl":{"dot":"","dir":""},"ap":{"s1":"","f":""},"L":{"1":{"p":"6/6","fin":true,"at":1794988318639}}},"3":{"g":3,"h":["3","-1","4","9","11","3","-1","4","7","11"],"z":["H","U","P","S","H","H","U","P","S","H"],"f":["4","","","13","6","5","","","6","5"],"hh":["16","","","43","22","19","","","22","19"],"nb":[{"x":"A3","y":"A4","w":"4 - 4","a":"0"},{"x":"E3","y":"E4","w":"10 -10","a":"0"}],"rng":{"w":"11 - -1","a":"12"},"fr":{"H":{"fr":"2/5","dec":"0.4"},"P":{"fr":"1/5","dec":"0.2"},"S":{"fr":"1/5","dec":"0.2"},"U":{"fr":"1/5","dec":"0.2"},"W":{"fr":"1/5","dec":"0.2"}},"exp":"3f1 + 3f2 + 8","t2":{"w":"3(13) + 3(6) + 8","a":"65"},"ok4":["Y","","","N","Y","Y","","","Y","Y"],"nf":["","","","4","","","","","",""],"nh":["","","","16","","","","","",""],"iq":{"s1":"3f \u003c= 36","s2":"f \u003c= 12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f = 27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1795008250424},"2":{"p":"7/7","fin":true,"at":1795114096769},"3":{"p":"5/5","fin":true,"at":1795114096769},"4":{"p":"6/6","fin":true,"at":1795114096769}}},"4":{"g":4,"h":["-2","0","2","3","6","-1","0","2","4","5"],"z":["U","H","H","P","S","U","H","H","P","S"],"f":["","5","6","5","13","","6","5","6","12"],"hh":["","19","22","19","43","","22","19","22","40"],"nb":[{"x":"H3","y":"G3","w":"2-0","a":"2"},{"x":"H3","y":"H4","w":"2-2","a":"0"}],"rng":{"w":"6-(-2)","a":"8"},"fr":{"P":{"fr":"1/5","dec":"0.2"},"U":{"fr":"1/5","dec":"0.2"},"H":{"fr":"2/5","dec":"0.4"},"S":{"fr":"1/5","dec":"0.2"}},"exp":"3f1+3f2+8","t2":{"w":"3(13)+3(12)+8","a":"83"},"ok4":["","Y","Y","","N","","Y","Y","","Y"],"nf":["","","","","12","","","","",""],"nh":["","","","","40","","","","",""],"iq":{"s1":"3f\u003c=36","s2":"f\u003c=12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f=27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1794410125465},"2":{"p":"7/7","fin":true,"at":1794410125465},"3":{"p":"5/5","fin":true,"at":1794410125465},"4":{"p":"6/6","fin":true,"at":1794988318639}}},"5":{"g":5,"h":["-10","-10","10","10","20","-10","-10","10","20","20"],"z":["W","P","H","H","S","W","W","H","H","U"],"f":["","","6","6","14","","","5","4",""],"hh":["","","22","22","46","","","19","16",""],"nb":[{"x":"A5","y":"B5","w":"(-10) - (-10)","a":"0"},{"x":"C5","y":"D5","w":"10 - 10","a":"0"}],"rng":{"w":"20 - (-10)","a":"30"},"fr":{},"exp":"","t2":{"w":"","a":""},"ok4":["","","Y","Y","N","","","Y","Y",""],"nf":["","","","","12","","","","",""],"nh":["","","","","40","","","","",""],"iq":{"s1":"3f ≤ 36","s2":"F ≤ 12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f=27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1794988318639},"4":{"p":"6/6","fin":true,"at":1795114096769}}},"6":{"g":6,"h":["10","20","15","30","40","-10","10","-5","10","20"],"z":["S","H","U","U","H","W","P","P","W","S"],"f":["14","","","","6","11","","","","2"],"hh":["46","","","","22","37","","","","10"],"nb":[{"x":"F5","y":"F6","w":"30-10","a":"20"},{"x":"G5","y":"G6","w":"20-10","a":"10"}],"rng":{"w":"40-(-10)","a":"50"},"fr":{"S":{"fr":"1/5","dec":"0.2"},"W":{"fr":"1/5","dec":"0.2"},"P":{"fr":"1/5","dec":"0.2"},"H":{"fr":"1/5","dec":"0.2"},"U":{"fr":"1/5","dec":"0.2"}},"exp":"3f1+3f2+8","t2":{"w":"3(14)+3(11)+8","a":"83"},"ok4":["N","","","","Y","Y","","","","Y"],"nf":["4","","","","","","","","",""],"nh":["16","","","","","","","","",""],"iq":{"s1":"3 f ≤ 36","s2":"f ≤ 12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f=27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1795418198305},"2":{"p":"7/8","fin":false,"at":1795418198305},"3":{"p":"5/5","fin":true,"at":1795418198305},"4":{"p":"6/6","fin":true,"at":1795418198305}}}},"7E":{"1":{"g":1,"h":["10","15","20","23","18","-5","-2","9","12","7"],"z":["H","H","S","U","H","H","P","P","S","H"],"f":["5","6","13","3","4","5","","","6","4"],"hh":["19","22","43","13","16","19","","","22","16"],"nb":[{"x":"A1","y":"B1","w":"10 - 15","a":"5"},{"x":"B1","y":"B2","w":"15 - (-2)","a":"17"}],"rng":{"w":"23-(-5)","a":"28"},"fr":{"P":{"fr":"1/5","dec":".2"},"H":{"fr":"1/2","dec":".5"},"U":{"fr":"1/10","dec":".1"},"S":{"fr":"1/5","dec":".2"},"W":{"fr":"","dec":""}},"exp":"3f1+3f2+8","t2":{"w":"3(13)+3(6)+8","a":"65"},"ok4":["Y","Y","N","Y","Y","Y","","","Y","Y"],"nf":["","","12","","","12","","","",""],"nh":["","","40","","","40","","","",""],"iq":{"s1":"3f\u003c=36","s2":"F\u003c=12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f=27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1795008250425},"2":{"p":"7/7","fin":true,"at":1795008250425},"3":{"p":"5/5","fin":true,"at":1795008250425},"4":{"p":"6/6","fin":true,"at":1795008250425}}},"2":{"g":2,"h":["-10","5","10","15","0","-10","-5","-5","0","0"],"z":["H","P","H","S","H","U","U","P","P","S"],"f":["","5","5","5","6","","","","13","8"],"hh":["","19","19","19","22","","","","43","28"],"nb":[{"x":"F1","y":"G1","w":"-10-(5)","a":"15"},{"x":"G1","y":"H1","w":"5-(10)","a":"5"}],"rng":{"w":"15-(-10)","a":"25"},"fr":{"H":{"fr":"3/10","dec":"0.30"},"P":{"fr":"3/10","dec":"0.30"},"S":{"fr":"1/5","dec":"0.2"},"U":{"fr":"1/5","dec":"0.2"},"W":{"fr":"","dec":""}},"exp":"3f1+3f2+8","t2":{"w":"3(13)+3(8)+8","a":"71"},"ok4":["","Y","Y","Y","Y","","","","N","Y"],"nf":["","","","","","","","","12",""],"nh":["","","","","","","","","40",""],"iq":{"s1":"3f \u003c= 36","s2":"f \u003c= 12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f = 27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1794926829190},"2":{"p":"7/7","fin":true,"at":1794996971935},"3":{"p":"5/5","fin":true,"at":1794996971935},"4":{"p":"6/6","fin":true,"at":1794926829190}}},"3":{"g":3,"h":["10","20","30","15","15","5","10","15","-5","-5"],"z":["H","H","S","H","H","S","S","U","P","P"],"f":["2","6","14","3","2","10","7","","",""],"hh":["10","22","46","13","10","34","25","","",""],"nb":[{"x":"A3","y":"A4","w":"10 - 5","a":"5"},{"x":"D4","y":"E4","w":"-5 - (-5)","a":"0"}],"rng":{"w":"30 - (-5)","a":"35"},"fr":{"H":{"fr":"2/5","dec":"0.4"},"S":{"fr":"3/10","dec":"0.3"},"P":{"fr":"1/5","dec":"0.2"},"U":{"fr":"1/10","dec":"0.1"},"W":{"fr":"","dec":""}},"exp":"3f1 + 3f2 + 8","t2":{"w":"3(10) + 3(14) + 8","a":"80"},"ok4":["Y","Y","N","Y","Y","Y","Y","","",""],"nf":["","","8","","","","","","",""],"nh":["","","28","","","","","","",""],"iq":{"s1":"3f ≤ 36","s2":"f ≤ 12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f = 27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1794996971934},"2":{"p":"7/7","fin":true,"at":1794996971934},"3":{"p":"5/5","fin":true,"at":1794996971935},"4":{"p":"6/6","fin":true,"at":1794996971935}}},"4":{"g":4,"h":["-7","-8","0","10","20","13","12","20","30","40"],"z":["S","U","H","H","H","S","P","H","H","H"],"f":["6","2","6","6","6","13","","6","6","6"],"hh":["22","10","22","22","22","43","","22","22","22"],"nb":[{"x":"F3","y":"G3","w":"-7-(-8)","a":"1"},{"x":"H4","y":"H3","w":"20-0","a":"20"}],"rng":{"w":"40-(-8)","a":"48"},"fr":{"H":{"fr":"3/5","dec":"0.6"},"P":{"fr":"1/10","dec":"0.1"},"S":{"fr":"1/5","dec":"0.2"},"W":{"fr":"","dec":""},"U":{"fr":"1/10","dec":"0.1"}},"exp":"3f1+3f2+8","t2":{"w":"3(6)+3(13)+8","a":"65"},"ok4":["Y","Y","Y","Y","Y","N","","Y","Y","Y"],"nf":["","","12","","","12","","","",""],"nh":["","","40","","","40","","","",""],"iq":{"s1":"3f\u003c=36","s2":"f\u003c=12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f=27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1794996971935},"2":{"p":"7/7","fin":true,"at":1794996971935},"3":{"p":"5/5","fin":true,"at":1794996971935},"4":{"p":"6/6","fin":true,"at":1794996971935}}},"5":{"g":5,"h":["-10","10","30","50","30","-10","-5","15","35","50"],"z":["W","P","H","U","P","W","W","H","S","S"],"f":["","","","","","","","","",""],"hh":["","","","","","","","","",""],"nb":[{"x":"C5","y":"B5","w":"30-10","a":"20"},{"x":"D5","y":"E5","w":"50-30","a":"20"}],"rng":{"w":"50-(-10)","a":"60"},"fr":{"W":{"fr":"3/10","dec":"0.3"},"P":{"fr":"1/5","dec":"0.20"},"H":{"fr":"1/5","dec":"0.20"},"U":{"fr":"1/10","dec":"0.1"},"S":{"fr":"1/5","dec":"0.20"}},"exp":"","t2":{"w":"","a":""},"ok4":["","","","","","","","","",""],"nf":["","","","","","","","","",""],"nh":["","","","","","","","","",""],"iq":{"s1":"","s2":""},"nl":{"dot":"","dir":""},"ap":{"s1":"","f":""},"L":{"1":{"p":"6/6","fin":true,"at":1794996971935},"2":{"p":"8/8","fin":true,"at":1794996971935}}}},"7H":{"1":{"g":1,"h":["0","0","0","0","0","0","-5","0","-5","0"],"z":["H","P","S","P","H","P","H","U","H","P"],"f":["6","14","14","14","6","4","6","","6","4"],"hh":["22","","46","","22","","22","","22",""],"nb":[{"x":"C1","y":"D1","w":"0-0","a":"0"},{"x":"B1","y":"C1","w":"0-0","a":"0"}],"rng":{"w":"0-(-5)","a":"5"},"fr":{"H":{"fr":"2/5","dec":"0.4"},"P":{"fr":"2/5","dec":"0.4"},"S":{"fr":"1/10","dec":"0.1"},"W":{"fr":"","dec":""},"U":{"fr":"1/10","dec":"0.1"}},"exp":"3f1 + 3f2 + 8","t2":{"w":"3(14) + 3(6) + 8","a":"68"},"ok4":["Y","","N","","Y","","Y","","Y",""],"nf":["","","12","","","","","","",""],"nh":["","","40","","","","","","",""],"iq":{"s1":"3f ≤ 36","s2":"f ≤ 12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f = 27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1794988318638},"2":{"p":"7/7","fin":true,"at":1794988318638},"3":{"p":"5/5","fin":true,"at":1794988318638},"4":{"p":"6/6","fin":true,"at":1794988318638}}},"3":{"g":3,"h":["10","10","5","12","-3","10","-3","7","8","9"],"z":["H","U","P","U","P","U","S","S","H","U"],"f":["4","","","","","","14","8","5",""],"hh":["16","","","","","","46","28","19",""],"nb":[{"x":"A3","y":"B3","w":"10-10","a":"0"},{"x":"B4","y":"C4","w":"-3-7","a":"10"}],"rng":{"w":"12- -3","a":"15"},"fr":{"H":{"fr":"1/5","dec":"0.2"},"U":{"fr":"2/5","dec":"0.4"},"W":{"fr":"","dec":""},"P":{"fr":"1/5","dec":"0.2"},"S":{"fr":"1/5","dec":"0.2"}},"exp":"3f1 + 3f2 + 8","t2":{"w":"3(14) + 3(8) + 8","a":"74"},"ok4":["Y","","","","","","N","Y","Y",""],"nf":["","","","","","","10","","",""],"nh":["","","","","","","34","","",""],"iq":{"s1":"3f \u003c= 36","s2":"f \u003c= 12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f = 27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1795079109950},"2":{"p":"7/7","fin":true,"at":1795079109950},"3":{"p":"5/5","fin":true,"at":1795079109950},"4":{"p":"6/6","fin":true,"at":1795079109950}}},"4":{"g":4,"h":["10","10","5","10","-5","10","5","0","5","-10"],"z":["H","H","P","S","P","H","P","P","U","P"],"f":["5","5","","13","","5","","","",""],"hh":["19","19","","43","","19","","","",""],"nb":[{"x":"I3","y":"J3","w":"10-(-5)","a":"15"},{"x":"I4","y":"J4","w":"5-(-10)","a":"15"}],"rng":{"w":"10-(-10)","a":"20"},"fr":{"U":{"fr":"1/10","dec":"0.1"},"H":{"fr":"3/10","dec":"0.3"},"P":{"fr":"1/2","dec":"0.5"},"S":{"fr":"1/10","dec":"0.1"},"W":{"fr":"1/5","dec":"0.2"}},"exp":"3f1+3f2+8","t2":{"w":"3(13)+3(5)+8","a":"62"},"ok4":["Y","Y","","N","","Y","","","",""],"nf":["","","","12","","","","","",""],"nh":["","","","40","","","","","",""],"iq":{"s1":"3f\u003c=36","s2":"f\u003c=12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f=27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1793915593349},"2":{"p":"7/7","fin":true,"at":1793915593349},"3":{"p":"5/5","fin":true,"at":1793915593349},"4":{"p":"6/6","fin":true,"at":1794928124453}}},"5":{"g":5,"h":["-5","-1","15","10","5","-5","-5","10","5","0"],"z":["W","H","H","H","H","W","W","P","S","U"],"f":["","6","5","4","3","","","","13",""],"hh":["","22","19","16","13","","","","43",""],"nb":[{"x":"C5","y":"B5","w":"15 - (-1)","a":"16"},{"x":"B5","y":"A5","w":"-1 - (-5)","a":"4"}],"rng":{"w":"15 - (-5)","a":"20"},"fr":{"H":{"fr":"2/5","dec":"0.4"},"P":{"fr":"1/10","dec":"0.1"},"W":{"fr":"3/10","dec":"0.3"},"U":{"fr":"1/10","dec":"0.1"},"S":{"fr":"1/10","dec":"0.1"}},"exp":"3f1 + 3f2 + 8","t2":{"w":"3(13) + 3(6) + 8","a":"65"},"ok4":["","Y","Y","Y","Y","","","","N",""],"nf":["","","","","","","","","6",""],"nh":["","","","","","","","","22",""],"iq":{"s1":"3f \u003c= 36","s2":"f \u003c= 12"},"nl":{"dot":"closed","dir":"left"},"ap":{"s1":"3f=27","f":"9"},"L":{"1":{"p":"6/6","fin":true,"at":1795079109950},"2":{"p":"8/8","fin":true,"at":1795079109950},"3":{"p":"5/5","fin":true,"at":1795079109950},"4":{"p":"6/6","fin":true,"at":1795114096769}}},"6":{"g":6,"h":["16","8","4","4","-7","8","8","4","-1","-3"],"z":["H","H","S","H","P","S","U","U","P","P"],"f":["6","6","14","6","6","13","5","","",""],"hh":["22","22","46","22","22","43","","","",""],"nb":[{"x":"I5","y":"J5","w":"4 - (-7)","a":"11"},{"x":"H6","y":"I6","w":"4 - (-1)","a":"5"}],"rng":{"w":"16 - (-7)","a":"23"},"fr":{"W":{"fr":"","dec":""},"U":{"fr":"1/5","dec":"0.2"},"H":{"fr":"3/10","dec":"0.3"},"P":{"fr":"3/10","dec":"0.3"},"S":{"fr":"1/5","dec":"0.2"}},"exp":"3f1 + 3f2 + 8","t2":{"w":"3(14) + 3(13) + 8","a":"89"},"ok4":["","","","","","","","","",""],"nf":["","","","","","","","","",""],"nh":["","","","","","","","","",""],"iq":{"s1":"","s2":""},"nl":{"dot":"","dir":""},"ap":{"s1":"","f":""},"L":{"1":{"p":"6/6","fin":true,"at":1794889072448},"2":{"p":"7/7","fin":true,"at":1794889072448},"3":{"p":"5/5","fin":true,"at":1794889072448}}}}}}</script>
+<script type="application/json" id="tr">{"asof":"Sat 28 Nov 2026","classes":[{"cl":"7A","students":21,"avg":[5.7,3.8,3.8,null,null],"below5":[9,13,13,0,0],"marked":[21,21,21,0,0],"termAvg":4.4,"termBelow5":13,"league":75.3,"per":[32.3,21.5,21.5,null,null],"teams":[{"g":1,"name":"Al-Khwarizmi","tot":[10,10,10,null,null]},{"g":2,"name":"Ibn al-Haytham","tot":[10,10,10,null,null]},{"g":3,"name":"Al-Biruni","tot":[10,0,0,null,null]},{"g":4,"name":"Omar Khayyam","tot":[0,0,0,null,null]},{"g":5,"name":"Al-Kashi","tot":[0,0,0,null,null]}]},{"cl":"7B","students":21,"avg":[2.4,4.3,2.4,null,null],"below5":[16,12,16,0,0],"marked":[21,21,21,0,0],"termAvg":3.0,"termBelow5":16,"league":46.6,"per":[12.0,22.7,12.0,null,null],"teams":[{"g":1,"name":"Al-Khwarizmi","tot":[0,10,0,null,null]},{"g":2,"name":"Ibn al-Haytham","tot":[0,0,0,null,null]},{"g":3,"name":"Al-Biruni","tot":[0,0,0,null,null]},{"g":4,"name":"Omar Khayyam","tot":[0,0,0,null,null]},{"g":5,"name":"Al-Kashi","tot":[10,10,10,null,null]}]},{"cl":"7C","students":24,"avg":[0,0,0,null,null],"below5":[24,24,24,0,0],"marked":[24,24,24,0,0],"termAvg":0,"termBelow5":24,"league":0,"per":[0,0,0,null,null],"teams":[{"g":1,"name":"Al-Khwarizmi","tot":[0,0,0,null,null]},{"g":2,"name":"Ibn al-Haytham","tot":[0,0,0,null,null]},{"g":3,"name":"Al-Biruni","tot":[0,0,0,null,null]},{"g":4,"name":"Omar Khayyam","tot":[0,0,0,null,null]},{"g":5,"name":"Al-Kashi","tot":[0,0,0,null,null]},{"g":6,"name":"Euclid","tot":[0,0,0,null,null]}]},{"cl":"7D","students":24,"avg":[8.3,5.0,5,null,null],"below5":[4,12,12,0,0],"marked":[24,24,24,0,0],"termAvg":6.1,"termBelow5":12,"league":100.3,"per":[45.8,27.0,27.5,null,null],"teams":[{"g":1,"name":"Al-Khwarizmi","tot":[0,0,0,null,null]},{"g":2,"name":"Ibn al-Haytham","tot":[10,0,0,null,null]},{"g":3,"name":"Al-Biruni","tot":[10,10,10,null,null]},{"g":4,"name":"Omar Khayyam","tot":[10,10,10,null,null]},{"g":5,"name":"Al-Kashi","tot":[10,0,0,null,null]},{"g":6,"name":"Euclid","tot":[10,9.5,10,null,null]}]},{"cl":"7E","students":22,"avg":[10,10,7.7,null,null],"below5":[0,0,5,0,0],"marked":[22,22,22,0,0],"termAvg":9.2,"termBelow5":0,"league":153.3,"per":[55,55,43.3,null,null],"teams":[{"g":1,"name":"Al-Khwarizmi","tot":[10,10,10,null,null]},{"g":2,"name":"Ibn al-Haytham","tot":[10,10,10,null,null]},{"g":3,"name":"Al-Biruni","tot":[10,10,10,null,null]},{"g":4,"name":"Omar Khayyam","tot":[10,10,10,null,null]},{"g":5,"name":"Al-Kashi","tot":[10,10,0,null,null]}]},{"cl":"7H","students":25,"avg":[8.4,8.4,8.4,null,null],"below5":[4,4,4,0,0],"marked":[25,25,25,0,0],"termAvg":8.4,"termBelow5":4,"league":138,"per":[46,46,46,null,null],"teams":[{"g":1,"name":"Al-Khwarizmi","tot":[10,10,10,null,null]},{"g":2,"name":"Ibn al-Haytham","tot":[0,0,0,null,null]},{"g":3,"name":"Al-Biruni","tot":[10,10,10,null,null]},{"g":4,"name":"Omar Khayyam","tot":[10,10,10,null,null]},{"g":5,"name":"Al-Kashi","tot":[10,10,10,null,null]},{"g":6,"name":"Euclid","tot":[10,10,10,null,null]}]}]}</script>
+<script>
+/* City page rules, copied unchanged from the City page */
+const COLS="ABCDEFGHIJ";
+const RESV={5:["A5","A6","B6"]};
+const tileIJ=(g,k)=>{const i0=((g-1)%2)*5,j0=Math.floor((g-1)/2)*2;return[i0+k%5,j0+Math.floor(k/5)]};
+const tileName=(g,k)=>{const[i,j]=tileIJ(g,k);return COLS[i]+(j+1)};
+const ZN={H:"Housing",P:"Park",S:"Shops",U:"Utility",W:"Water"};
+const num=v=>{if(v===""||v==null)return null;const n=Number(String(v).replace(/−/g,"-").trim());return Number.isFinite(n)?n:null};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function calc(s){const t=String(s||"").replace(/[−–]/g,"-").replace(/[×x*]/gi,"*").replace(/\s+/g,"");if(!t||/[^0-9.+\-*()]/.test(t))return null;let i=0;
+ const peek=()=>t[i];
+ function expr(){let v=term();while(peek()==="+"||peek()==="-"){const o=t[i++];const r=term();if(r==null||v==null)return null;v=o==="+"?v+r:v-r}return v}
+ function term(){let v=unary();while(peek()==="*"||peek()==="("){if(peek()==="*")i++;const r=unary();if(r==null||v==null)return null;v*=r}return v}
+ function unary(){if(peek()==="-"){i++;const v=unary();return v==null?null:-v}if(peek()==="+"){i++;return unary()}return prim()}
+ function prim(){if(peek()==="("){i++;const v=expr();if(peek()!==")")return null;i++;return v}const m=t.slice(i).match(/^\d+(\.\d+)?/);if(!m)return null;i+=m[0].length;return parseFloat(m[0])}
+ const v=expr();return i===t.length?v:null}
+const isNb=(g,a,b)=>{const ka=[...Array(10)].findIndex((_,k)=>tileName(g,k)===a),kb=[...Array(10)].findIndex((_,k)=>tileName(g,k)===b);if(ka<0||kb<0||ka===kb)return null;const[i1,j1]=tileIJ(g,ka),[i2,j2]=tileIJ(g,kb);return Math.abs(i1-i2)+Math.abs(j1-j2)===1?[ka,kb]:null};
+const normExp=s=>String(s||"").toLowerCase().replace(/₁/g,"1").replace(/₂/g,"2").replace(/[\s×*]/g,"").replace(/[−–]/g,"-");
+const OKEXP=new Set(["3f1+3f2+8","3f2+3f1+8","8+3f1+3f2","8+3f2+3f1","3(f1+f2)+8","3(f2+f1)+8","8+3(f1+f2)","8+3(f2+f1)"]);
+const normIq=s=>String(s||"").toLowerCase().replace(/\s/g,"").replace(/<=|=</g,"≤").replace(/>=|=>/g,"≥").replace(/[−–]/g,"-");
+const IQ1=new Set(["3f≤36","36≥3f"]),IQ2=new Set(["f≤12","12≥f"]),AP1=new Set(["3f=27","27=3f"]);
+function checks(d){const g=d.g;const out={1:[],2:[],3:[],4:[]};if(!g)return out;
+ const H=d.h.map(num);const res=RESV[g]||[];const names=[...Array(10)].map((_,k)=>tileName(g,k));
+ const allH=H.every(x=>x!=null&&Number.isInteger(x));
+ out[1].push([allH&&H.every(x=>x>=-30&&x<=50),"All 10 heights are whole numbers from −30 to +50"]);
+ if(res.length)out[1].push([res.every(n=>{const x=H[names.indexOf(n)];return x!=null&&x<0}),`Lake tiles ${res.join(", ")} are below 0 m`]);
+ else out[1].push([H.filter(x=>x!=null&&x<0).length>=2,"At least 2 tiles are below 0 m (a valley)"]);
+ const bad=[];for(let k=0;k<10;k++){const a=H[k];if(a==null)continue;[[k+1,k%5<4],[k+5,k<5]].forEach(([m,ok])=>{if(ok&&H[m]!=null&&Math.abs(a-H[m])>20)bad.push(names[k]+"–"+names[m])})}
+ out[1].push([allH&&!bad.length,bad.length?`Neighbours more than 20 m apart: ${bad.join(", ")}`:"Every pair of neighbours is 20 m apart or less"]);
+ const pairs=[];(d.nb||[]).forEach((n,ix)=>{const p=isNb(g,n.x,n.y);let ok=false;
+  if(p&&allH){const diff=H[p[0]]-H[p[1]];const wv=calc(n.w);ok=wv!=null&&Math.abs(wv)===Math.abs(diff)&&num(n.a)===Math.abs(diff)&&/[-−–]/.test(n.w);pairs.push(n.x+n.y)}
+  out[1].push([ok&&!(ix===1&&pairs[0]===pairs[1]),`Neighbour check ${ix+1}: two neighbouring tiles, the subtraction written, the difference correct`])});
+ const rv=calc(d.rng&&d.rng.w);const mx=allH?Math.max(...H):null,mn=allH?Math.min(...H):null;
+ out[1].push([allH&&rv===mx-mn&&num(d.rng.a)===mx-mn&&String(d.rng.w).includes(String(Math.abs(mn))),"Highest − lowest: working and answer are correct"]);
+ const Z=d.z;const cnt={H:0,P:0,S:0,U:0,W:0};Z.forEach(z=>z&&cnt[z]!=null&&cnt[z]++);
+ out[2].push([Z.every(z=>"HPSUW".includes(z)&&z),"Every tile has a zone"]);
+ out[2].push([names.every((n,k)=>res.includes(n)?Z[k]==="W":Z[k]!=="W"),res.length?"Lake tiles are W, and only lake tiles":"No W tiles (your district has no lake)"]);
+ out[2].push([cnt.H>=2&&cnt.S>=1&&cnt.P>=1&&cnt.U>=1,"At least 2 H, 1 S, 1 P and 1 U"]);
+ for(const z of "HPSUW"){if(!cnt[z])continue;const f=((d.fr||{})[z]||{});const m=String(f.fr||"").replace(/\s/g,"").match(/^(\d+)\/(\d+)$/);const want=cnt[z]/10;
+  let ok=false,msg=`${ZN[z]}: simplified fraction and decimal are correct`;
+  if(m){const a=+m[1],b=+m[2];if(b&&a/b===want){if(gcd(a,b)!==1){msg=`${ZN[z]}: simplify your fraction`}else ok=true}}
+  if(ok&&num(f.dec)!==want){ok=false;msg=`${ZN[z]}: check your decimal`}
+  out[2].push([ok,msg])}
+ const bl=[];for(let k=0;k<10;k++)if(Z[k]==="H"||Z[k]==="S")bl.push(k);
+ const F=d.f.map(num);
+ out[3].push([bl.length>0&&bl.every(k=>F[k]!=null&&Number.isInteger(F[k])&&(Z[k]==="H"?F[k]>=2&&F[k]<=6:F[k]>=4&&F[k]<=14)),"Floors: housing 2 to 6, shops 4 to 14"]);
+ out[3].push([bl.some(k=>Z[k]==="S"&&(F[k]===13||F[k]===14)),"One shop tower has 13 or 14 floors"]);
+ const hb=bl.filter(k=>F[k]!=null&&num(d.hh[k])!==3*F[k]+4);
+ out[3].push([bl.length>0&&!hb.length&&bl.every(k=>F[k]!=null),hb.length?`Check h = 3f + 4 on: ${hb.map(k=>names[k]).join(", ")}`:"Every height uses h = 3f + 4 correctly"]);
+ out[3].push([OKEXP.has(normExp(d.exp)),"(3f₁ + 4) + (3f₂ + 4) is fully simplified"]);
+ const fs=bl.filter(k=>F[k]!=null).map(k=>F[k]).sort((a,b)=>b-a);const tv=calc(d.t2&&d.t2.w);const want=fs.length>=2?3*fs[0]+4+3*fs[1]+4:null;
+ out[3].push([want!=null&&tv===want&&num(d.t2.a)===want&&/3\s*[(×x*]/i.test(String(d.t2.w)),"Substitution into your expression gives the right total height"]);
+ /* ---- layer 4 · city rules (inequalities) ---- */
+ const iq=d.iq||{},nl=d.nl||{},ap=d.ap||{},ok4=d.ok4||[],NF=(d.nf||[]).map(num),NH=(d.nh||[]).map(num);
+ out[4].push([IQ1.has(normIq(iq.s1))&&IQ2.has(normIq(iq.s2)),"Solve 3f + 4 ≤ 40: 3f ≤ 36, so f ≤ 12"]);
+ out[4].push([nl.dot==="closed"&&nl.dir==="left","Number line: closed dot at 12, shaded to the left"]);
+ const blF=bl.filter(k=>F[k]!=null);const wrong=blF.filter(k=>ok4[k]!==(F[k]<=12?"Y":"N"));
+ out[4].push([blF.length>0&&!wrong.length,!blF.length?"Every building is checked (your Station 3 floors are needed on this device)":wrong.length?`Check allowed / too tall on: ${wrong.map(k=>names[k]).join(", ")}`:"Every building is marked correctly: allowed when f ≤ 12"]);
+ const tall=blF.filter(k=>F[k]>12);const badR=tall.filter(k=>!(NF[k]!=null&&Number.isInteger(NF[k])&&NF[k]<=12&&NF[k]>=(Z[k]==="H"?2:4)));
+ out[4].push([blF.length>0&&!badR.length,tall.length?(badR.length?`Redesign with 12 floors or fewer: ${badR.map(k=>names[k]).join(", ")}`:"Every too-tall building is redesigned with 12 floors or fewer"):"No building is too tall: nothing to redesign"]);
+ const badH=tall.filter(k=>NF[k]==null||NH[k]!==3*NF[k]+4);
+ out[4].push([blF.length>0&&!badH.length,badH.length?`New height: use h = 3f + 4 on ${badH.map(k=>names[k]).join(", ")}`:"Every new height uses h = 3f + 4 and is 40 m or less"]);
+ out[4].push([AP1.has(normIq(ap.s1))&&num(ap.f)===9,"Airport tower: 3f + 4 = 31, so 3f = 27 and f = 9"]);
+ return out}
+</script>
+<script>
+{
+const SNAP=JSON.parse(document.getElementById('snap').textContent);
+const TR=JSON.parse(document.getElementById('tr').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CLS=['7A','7B','7C','7D','7E','7H'];
+const NT={'7A':5,'7B':5,'7C':6,'7D':6,'7E':5,'7H':6};
+const NAMES={1:'Al-Khwarizmi',2:'Ibn al-Haytham',3:'Al-Biruni',4:'Omar Khayyam',5:'Al-Kashi',6:'Euclid'};
+const STEP=['Terrain','Zones','Buildings','Rules'];
+let CITY=SNAP.city, UPD=SNAP.updated, FETCHED=null;
+let cur='7D', hi=0;
+try{const s=localStorage.getItem('c2040cls');if(CLS.includes(s))cur=s}catch(e){}
+
+/* ---------- status from the City page's own checks ---------- */
+function status(cl,g){
+  const d=(CITY[cl]||{})[String(g)];
+  if(!d)return{has:false,st:[0,1,2,3].map(()=>({c:'x',why:''}))};
+  let r;try{r=checks(d)}catch(e){r={1:[],2:[],3:[],4:[]}}
+  const st=[1,2,3,4].map(k=>{const L=(d.L||{})[k],saved=!!(L&&L.fin),a=r[k]||[],ok=a.filter(x=>x[0]).length,n=a.length;
+    const c=saved&&n&&ok===n?'g':(saved||ok>0)?'a':'x';const bad=a.find(x=>!x[0]);
+    return{c,saved,why:c==='a'?(saved?(bad?bad[1]:''):'Not saved on the City page yet'):''}});
+  return{has:true,st,d};
+}
+const num=v=>{if(v===''||v==null)return null;const n=Number(String(v).replace(/−/g,'-').trim());return Number.isFinite(n)?n:null};
+const ago=t=>{if(!t)return'';const m=Math.round((Date.now()-t)/6e4);if(m<2)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<36)return h+' h ago';return Math.round(h/24)+' days ago'};
+
+/* ---------- class plates ---------- */
+function drawPlates(){
+  $('plates').innerHTML=CLS.map(c=>{const n=NT[c];let s=0;for(let g=1;g<=n;g++)if(status(c,g).has)s++;
+    return `<button class="plate" type="button" data-c="${c}" aria-pressed="${c===cur}">${c}<small>${s}/${n} on map</small></button>`}).join('');
+  const a=$('plates').querySelector('[aria-pressed=true]');if(a)$('plates').scrollLeft=Math.max(0,a.offsetLeft-$('plates').clientWidth/2+a.offsetWidth/2);
+}
+$('plates').addEventListener('click',e=>{const b=e.target.closest('.plate');if(b)setClass(b.dataset.c)});
+function setClass(c){cur=c;hi=0;try{localStorage.setItem('c2040cls',c)}catch(e){}drawPlates();renderView()}
+
+/* ---------- the 3D model ---------- */
+const TW=44,TH=22,KL=.42,KB=.82,BASE=-38;
+function drawCity(){
+  const svg=$('model');const tiles=[];
+  for(let g=1;g<=6;g++){const d=(CITY[cur]||{})[String(g)];const inClass=g<=NT[cur];
+    const i0=((g-1)%2)*5,j0=Math.floor((g-1)/2)*2;
+    for(let k=0;k<10;k++)tiles.push({c:i0+k%5,r:j0+Math.floor(k/5),k,g,d,inClass})}
+  tiles.sort((a,b)=>(a.c+a.r)-(b.c+b.r)||a.c-b.c);
+  let out='',mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+  const P=(x,y)=>{mnx=Math.min(mnx,x);mxx=Math.max(mxx,x);mny=Math.min(mny,y);mxy=Math.max(mxy,y);return x.toFixed(1)+','+y.toFixed(1)};
+  const ox=0,oy=0;
+  for(const t of tiles){
+    const d=t.d,x=ox+(t.c-t.r)*TW/2,y=oy+(t.c+t.r)*TH/2;
+    const H=d?num(d.h&&d.h[t.k]):null;const h=H==null?0:Math.max(-30,Math.min(50,H));
+    const z=d&&d.z?d.z[t.k]:'';const zc=['H','P','S','U','W'].includes(z)?`var(--${z})`:'var(--sand)';
+    const top=y-h*KL,bot=y-BASE*KL;
+    const cls=hi&&t.g!==hi?' class="dim"':'';
+    let gstr=`<g${cls}>`;
+    gstr+=`<polygon points="${P(x-TW/2,top+TH/2)} ${P(x,top+TH)} ${P(x,bot+TH)} ${P(x-TW/2,bot+TH/2)}" style="fill:var(--sandD)"/>`;
+    gstr+=`<polygon points="${P(x,top+TH)} ${P(x+TW/2,top+TH/2)} ${P(x+TW/2,bot+TH/2)} ${P(x,bot+TH)}" style="fill:var(--sandE)"/>`;
+    const op=t.inClass?(d?1:.55):.35;
+    gstr+=`<polygon points="${P(x,top)} ${P(x+TW/2,top+TH/2)} ${P(x,top+TH)} ${P(x-TW/2,top+TH/2)}" style="fill:${zc};opacity:${op}" stroke="rgba(18,52,63,.25)" stroke-width=".6"/>`;
+    if(z==='W')gstr+=`<path d="M${x-9},${top+TH/2} q4,-3 9,0 t9,0" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/>`;
+    if(z==='P')gstr+=`<circle cx="${x-6}" cy="${top+TH/2-3}" r="4.5" fill="#4E8A43"/><circle cx="${x+7}" cy="${top+TH/2+1}" r="3.5" fill="#5C9A4E"/>`;
+    const fnew=d&&d.nf?num(d.nf[t.k]):null;const f0=d&&d.f?num(d.f[t.k]):null;const f=fnew||f0;
+    if(f&&(z==='H'||z==='S'||z==='U')){
+      const m=3*f+4,hb=m*KB,s=.56,a=TW/2*s,b=TH/2*s,bx=x,by=top+TH/2;
+      const col=z==='U'?'var(--U)':`var(--${z})`;const over=m>40;const st=over?' stroke="#D7263D" stroke-width="1.4"':'';
+      let w='';for(let i=1;i<f;i++){const yy=by-i*3*KB-3;w+=`<line x1="${bx-a+2}" y1="${yy}" x2="${bx-1.5}" y2="${yy+b-1}"/><line x1="${bx+1.5}" y1="${yy+b-1}" x2="${bx+a-2}" y2="${yy}"/>`}
+      gstr+=`<g class="bld" style="animation-delay:${(t.c+t.r)*35}ms">`+
+        `<polygon points="${P(bx-a,by)} ${P(bx,by+b)} ${P(bx,by+b-hb)} ${P(bx-a,by-hb)}" style="fill:color-mix(in srgb,${col} 82%,#12343F)"${st}/>`+
+        `<polygon points="${P(bx,by+b)} ${P(bx+a,by)} ${P(bx+a,by-hb)} ${P(bx,by+b-hb)}" style="fill:color-mix(in srgb,${col} 64%,#12343F)"${st}/>`+
+        `<polygon points="${P(bx,by-b-hb)} ${P(bx+a,by-hb)} ${P(bx,by+b-hb)} ${P(bx-a,by-hb)}" style="fill:color-mix(in srgb,${col} 80%,#fff)"${st}/>`+
+        `<g stroke="rgba(255,255,255,.38)" stroke-width=".8">${w}</g>`+
+        (f>=13?`<line x1="${bx}" y1="${by-hb-b}" x2="${bx}" y2="${by-hb-b-9}" stroke="#12343F" stroke-width="1"/><circle cx="${bx}" cy="${by-hb-b-10}" r="1.6" fill="#D7263D"/>`:'')+
+        `</g>`;
+    }
+    out+=gstr+'</g>';
+  }
+  let labels='';
+  for(let g=1;g<=NT[cur];g++){const i0=((g-1)%2)*5,j0=Math.floor((g-1)/2)*2;const d=(CITY[cur]||{})[String(g)];
+    let hmax=0;if(d&&d.h)for(let k=0;k<10;k++){const v=num(d.h[k]);if(v!=null)hmax=Math.max(hmax,v)}
+    const c=i0+2,r=j0+1,x=(c-r)*TW/2,y=(c+r)*TH/2-hmax*KL+TH*1.25;
+    if(!hi||hi===g)labels+=`<text class="dl" x="${x}" y="${y}" text-anchor="middle">${esc(NAMES[g])}</text>`}
+  const pad=10;svg.setAttribute('viewBox',`${mnx-pad} ${mny-pad-6} ${mxx-mnx+2*pad} ${mxy-mny+2*pad+6}`);
+  svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  svg.innerHTML=out+labels;
+  let nb=0;for(let g=1;g<=NT[cur];g++){const d=(CITY[cur]||{})[String(g)];if(d)nb++}
+  svg.setAttribute('aria-label',`${cur} city model: ${nb} of ${NT[cur]} districts on the map`);
+}
+// swipe between classes
+{let sx=null;const st=$('stage');
+ st.addEventListener('pointerdown',e=>{sx=e.clientX});
+ st.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>60)step(dx<0?1:-1)});}
+const step=n=>setClass(CLS[(CLS.indexOf(cur)+n+CLS.length)%CLS.length]);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+
+/* ---------- city screen ---------- */
+function drawCityScreen(){
+  drawCity();
+  const n=NT[cur];const S=[];for(let g=1;g<=n;g++)S.push(status(cur,g));
+  const started=S.filter(s=>s.has).length,sprint=S.filter(s=>s.st.slice(0,3).every(x=>x.c==='g')).length,a4=S.filter(s=>s.st[3].c==='g').length;
+  let b=0,tall=0;for(const s of S)if(s.has){const d=s.d;for(let k=0;k<10;k++){const z=d.z&&d.z[k];const f=num(d.nf&&d.nf[k])||num(d.f&&d.f[k]);if(f&&(z==='H'||z==='S')){b++;tall=Math.max(tall,3*f+4)}}}
+  $('ctitle').textContent=cur;
+  $('csub').textContent=started?`${started} of ${n} districts on the map`:'No district on the map yet';
+  $('csum').innerHTML=`<div><b>${sprint}/${n}</b><span>Sprint all green</span></div><div><b>${a4}/${n}</b><span>A4 rules done</span></div><div><b>${b}</b><span>buildings</span></div><div><b>${tall?tall+' m':'–'}</b><span>tallest</span></div>`;
+  let html='';
+  for(let g=1;g<=6;g++){
+    if(g>n){html+=`<div class="dist open"><div class="tn">Open land</div><div class="tt">F5–J6 · no team in a 5-team class</div></div>`;continue}
+    const s=S[g-1];const first=s.st.findIndex(x=>x.c!=='g');
+    html+=`<button type="button" class="dist" data-g="${g}" aria-pressed="${hi===g}"><div><div class="tn">${esc(NAMES[g])}</div><div class="tt">Team ${g}</div></div>
+      <div class="track">${s.st.map(x=>`<span class="${x.c}"></span>`).join('')}</div>
+      ${!s.has?'<div class="nextup">Not started</div><div class="why">Nothing on the City page yet</div>':first<0?'<span class="done">✓ Complete</span>':`<div class="nextup">Next: ${STEP[first]}</div>${s.st[first].why?`<div class="why">${esc(s.st[first].why)}</div>`:''}`}</button>`;
+  }
+  $('dists').innerHTML=html;
+}
+$('dists').addEventListener('click',e=>{const b=e.target.closest('.dist[data-g]');if(!b)return;const g=+b.dataset.g;hi=hi===g?0:g;drawCityScreen();if(hi)$('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+
+/* ---------- today ---------- */
+const CAL=[
+ ['2026-11-01','Launch: Founding Day on Teams',''],
+ ['2026-11-10','School assessments, no City 2040 work (to 16 Nov)',''],
+ ['2026-11-19','Founding Sprint due: A1, A2, A3','Term 1'],
+ ['2026-11-20','Holiday (to 29 Nov)',''],
+ ['2026-11-30','A4 City rules starts; finishers get team cards',''],
+ ['2026-12-03','A4 City rules due','Term 1'],
+ ['2026-12-06','Decide City page Station 5',''],
+ ['2026-12-17','A5 Water network due','Term 1'],
+ ['2027-01-28','A6 City budget due','Term 2'],
+ ['2027-02-03','Mid-year City Council',''],
+ ['2027-03-04','A7 Parks due',''],
+ ['2027-04-15','A8 Flood defence due',''],
+ ['2027-05-27','A9 Scale drawing due',''],
+ ['2027-06-02','Grand Opening and the Mayor’s Cup','']];
+const LANES=[['var(--red)','Finish the Sprint','16 teams',['7A T3','7A T5','7B T1','7B T2','7B T3','7B T4','7C T1','7C T2','7C T3','7C T4','7C T5','7C T6','7D T1','7D T2','7E T5','7H T2']],
+ ['var(--ok)','Start A4','3 teams',['7A T1','7B T5','7H T6']],
+ ['var(--S)','Team card and upgrade','14 teams',['7A T2','7A T4','7D T3','7D T4','7D T5','7D T6','7E T1','7E T2','7E T3','7E T4','7H T1','7H T3','7H T4','7H T5']]];
+const today=(()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}})();
+const fmt=(iso,o)=>new Date(iso+'T12:00:00').toLocaleDateString('en-GB',o||{weekday:'short',day:'numeric',month:'short'});
+const NEXT=CAL.find(e=>e[0]>=today);
+function drawToday(){
+  if(NEXT){const days=Math.round((new Date(NEXT[0]+'T12:00:00')-new Date(today+'T12:00:00'))/864e5);
+    $('notice').innerHTML=`<div class="when">${fmt(today,{weekday:'long',day:'numeric',month:'long'})}</div><h1>${esc(NEXT[1])}</h1>
+     <div class="count">${days===0?'<b>Today</b>':`<b>${days}</b><span>${days===1?'day':'days'} to go · ${fmt(NEXT[0])}</span>`}</div>
+     <svg viewBox="0 0 150 90" aria-hidden="true"><g fill="currentColor"><rect x="5" y="40" width="22" height="50"/><rect x="32" y="15" width="26" height="75"/><rect x="63" y="50" width="20" height="40"/><rect x="88" y="28" width="24" height="62"/><rect x="117" y="55" width="28" height="35"/></g></svg>`}
+  $('lanes').innerHTML=LANES.map(l=>`<div class="lane"><h3><i style="background:${l[0]}"></i>${l[1]}</h3><div class="sm mut">${l[2]} · tap one to see its district</div><div class="tchips" style="--lc:${l[0]}">${l[3].map(t=>`<button type="button" class="tchip" data-c="${t.slice(0,2)}" data-g="${t.slice(-1)}">${t}</button>`).join('')}</div></div>`).join('');
+  const al=[];
+  for(const c of CLS){let any=false;for(let g=1;g<=NT[c];g++)if(status(c,g).has)any=true;
+    if(!any){al.push([c,'No district on the City page yet. Check the class has the link and that their codes are saved in the Teacher tab.',null]);continue}
+    for(let g=1;g<=NT[c];g++){const s=status(c,g);if(!s.has||s.st[3].c==='x')continue;
+      const p=[0,1,2].filter(i=>s.st[i].c!=='g').map(i=>`${STEP[i]}: ${s.st[i].why||'not started'}`);
+      const bad=[0,1,2].filter(i=>s.st[i].c!=='g');
+      if(p.length)al.push([`${c} T${g}`,`Did A4, but the Sprint is not all green. ${p.join('. ')}.`,bad.map(i=>STEP[i]),c,g])}}
+  $('alerts').innerHTML=al.length?al.map(a=>`<details class="alert"><summary><b>${esc(a[0])}</b><span class="ic">${a[2]?a[2].map(x=>`<span>${x}</span>`).join(''):'<span>Not started</span>'}</span></summary><p>${esc(a[1])}</p></details>`).join(''):'<p class="mut">Nothing needs attention.</p>';
+}
+
+$('lanes').addEventListener('click',e=>{const b=e.target.closest('.tchip');if(!b)return;cur=b.dataset.c;hi=+b.dataset.g;drawPlates();location.hash='#city'});
+/* ---------- league ---------- */
+function drawLeague(){
+  const L=[...TR.classes].sort((a,b)=>b.league-a.league);const svg=$('race');
+  const W=360,G=250,ground=214,fh=11.5,bw=40,gap=(W-12-6*bw)/5;let s='';
+  s+=`<rect x="0" y="${ground}" width="${W}" height="${G-ground}" style="fill:var(--sand)"/>`;
+  L.forEach((c,i)=>{const x=6+i*(bw+gap),fl=c.league/10,h=Math.max(fl*fh,6),y=ground-h,d=9;
+    s+=`<polygon points="${x+bw},${y} ${x+bw+d},${y-d*.6} ${x+bw+d},${ground-d*.6} ${x+bw},${ground}" style="fill:color-mix(in srgb,var(--ink) 70%,#000)"/>`;
+    s+=`<polygon points="${x},${y} ${x+d},${y-d*.6} ${x+bw+d},${y-d*.6} ${x+bw},${y}" style="fill:color-mix(in srgb,var(--ink) 60%,#fff)"/>`;
+    s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" style="fill:${i===0?'var(--red)':'var(--ink)'}"/>`;
+    for(let f=1;f<Math.floor(fl);f++){const yy=ground-f*fh;s+=`<line x1="${x}" y1="${yy}" x2="${x+bw}" y2="${yy}" stroke="rgba(255,255,255,.18)"/>`;
+      for(let w=0;w<3;w++)s+=`<rect x="${x+6+w*11}" y="${yy+3}" width="6" height="5" fill="rgba(255,236,190,${(f+w+i)%3?.75:.25})"/>`}
+    s+=`<text class="rp" x="${x+bw/2}" y="${y-12}" text-anchor="middle">${Math.round(c.league)}</text>`;
+    if(i===0)s+=`<path d="M${x+bw/2-9},${y-30} l4,6 5,-7 5,7 4,-6 -2,10 h-14z" fill="#E8B23A"/>`;
+    s+=`<text class="rt" x="${x+bw/2}" y="${ground+24}" text-anchor="middle">${c.cl}</text>`});
+  svg.innerHTML=s;
+  const f1=v=>v==null?'–':(+v).toFixed(1);
+  $('ctable').innerHTML='<thead><tr><th>Class</th><th>A1</th><th>A2</th><th>A3</th><th>A4</th><th>Term 1</th><th>Below 5</th></tr></thead><tbody>'+
+    TR.classes.map(c=>{let any=false;for(let g=1;g<=NT[c.cl];g++)if(status(c.cl,g).has)any=true;return `<tr><td><b>${c.cl}</b>${any?'':'<div class="sm mut">nothing in yet</div>'}</td>${c.avg.slice(0,4).map(v=>`<td class="${v!=null&&v<5?'low':''}">${f1(v)}</td>`).join('')}<td class="${c.termAvg!=null&&c.termAvg<5?'low':''}"><b>${f1(c.termAvg)}</b></td><td class="${c.termBelow5?'low':''}">${c.termBelow5}/${c.students}</td></tr>`}).join('')+'</tbody>';
+  const c=TR.classes.find(x=>x.cl===cur);
+  $('ttable').innerHTML=`<thead><tr><th>${cur} team</th><th>A1</th><th>A2</th><th>A3</th><th>A4</th></tr></thead><tbody>`+c.teams.map(t=>`<tr><td>${t.g} · ${esc(t.name)}</td>${t.tot.slice(0,4).map(v=>`<td class="${v!=null&&v<5?'low':''}">${f1(v)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  $('tnote').textContent=`Marks from the Mark Tracker, ${TR.asof}. Sprint 'Own' scores are provisional. A4 adds 0.5 per Mayor’s Challenge point, up to 10. Switch class at the top.`;
+}
+
+/* ---------- road ---------- */
+function drawRoad(){
+  const go=CAL[CAL.length-1][0];const dd=Math.round((new Date(go+'T12:00:00')-new Date(today+'T12:00:00'))/864e5);
+  const car='<svg class="car" viewBox="0 0 40 22" aria-hidden="true"><rect x="3" y="8" width="34" height="9" rx="4" fill="#D7263D"/><path d="M10 8l4-5h11l5 5z" fill="#D7263D"/><path d="M15 4h4v4h-6zM21 4h4l3 4h-7z" fill="#CFE7EC"/><circle cx="11" cy="18" r="3" fill="#12343F"/><circle cx="29" cy="18" r="3" fill="#12343F"/></svg>';
+  $('goal').innerHTML=dd>0?`<b>${dd}</b><span>days to the Grand Opening, Wed 2 Jun 2027</span>`:'<span>Grand Opening</span>';
+  $('road').innerHTML=CAL.map(e=>{const past=e[0]<today,nx=e===NEXT;
+    return `<div class="stop ${past?'past':''} ${nx?'next':''}"><div class="d">${fmt(e[0])}${e[0]>'2027'?' 2027':''}</div><div class="w">${esc(e[1])}${e[2]?`<span class="tag">${e[2]}</span>`:''}</div>${nx?'<div class="here">Next stop</div>':''}${nx?car:''}</div>`}).join('');
+}
+
+/* ---------- scores (owner writes, others read) ---------- */
+const AS=['A1','A2','A3','A4','A5'],AN=['Terrain','Land use','Buildings','City rules','Water'];
+const SC=[['mc','Mayor’s Challenge',2],['bh','Bug Hunt',3],['inn','Innovation',4]];
+let db=null,owner=false,saved={},ea='A4',ec=cur;
+$('ea').innerHTML=AS.map((a,i)=>`<option value="${a}" ${a===ea?'selected':''}>${a} · ${AN[i]}</option>`).join('');
+$('ec').innerHTML=CLS.map(c=>`<option ${c===ec?'selected':''}>${c}</option>`).join('');
+$('ea').onchange=e=>{ea=e.target.value;drawScores()};$('ec').onchange=e=>{ec=e.target.value;drawScores()};
+const key=(a,c,g)=>`${a}-${c}-${g}`;
+function drawScores(){
+  let h='';for(let g=1;g<=NT[ec];g++){const s=saved[key(ea,ec,g)]||{};
+    h+=`<div class="scard" data-g="${g}"><h3>Team ${g} · ${esc(NAMES[g])}</h3>${SC.map(([k,l,m])=>`<div class="lbl">${l}, 0 to ${m}</div><div class="seg" data-k="${k}">${Array.from({length:m+1},(_,v)=>`<button type="button" data-v="${v}" aria-pressed="${s[k]===v}">${v}</button>`).join('')}</div>`).join('')}<div class="lbl">Note</div><input data-k="note" value="${esc(s.note||'')}" placeholder="Optional" maxlength="200"></div>`}
+  $('erows').innerHTML=h;
+  const rows=Object.values(saved).sort((a,b)=>String(a.a+a.cl+a.g).localeCompare(String(b.a+b.cl+b.g),undefined,{numeric:true}));
+  $('ecopy').hidden=!rows.length;
+  $('esaved').innerHTML=rows.length?'<table><thead><tr><th>Team</th><th>Mayor</th><th>Bug</th><th>Innov.</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${esc(r.a)} · ${esc(r.cl)} T${esc(r.g)}</td><td>${esc(r.mc??'–')}</td><td>${esc(r.bh??'–')}</td><td>${esc(r.inn??'–')}</td></tr>`).join('')+'</tbody></table>':'<p class="mut" style="padding:10px 0">No scores saved yet. Scores you tap in class (Mayor’s Challenge, Bug Hunt, Innovation) appear here for you and leadership.</p>';
+}
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
+function save(g,patch){const k=key(ea,ec,g);const doc={...(saved[k]||{a:ea,cl:ec,g}),...patch,at:Date.now()};saved[k]=doc;drawScores();
+  try{localStorage.setItem('c2040scores',JSON.stringify(saved));toast('Saved on this phone')}catch(e){toast('This browser blocked saving')}}
+$('erows').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const g=+b.closest('.scard').dataset.g,k=b.parentNode.dataset.k,v=+b.dataset.v;const c=(saved[key(ea,ec,g)]||{})[k];save(g,{[k]:c===v?null:v})});
+$('erows').addEventListener('change',e=>{if(e.target.dataset.k==='note')save(+e.target.closest('.scard').dataset.g,{note:e.target.value.slice(0,200)})});
+$('ecopy').onclick=async()=>{const r=Object.values(saved);if(!r.length)return toast('No scores to copy yet');
+  const t=r.map(x=>`${x.a} ${x.cl} Team ${x.g}: Mayor ${x.mc??'-'}, Bug Hunt ${x.bh??'-'}, Innovation ${x.inn??'-'}${x.note?' ('+x.note+')':''}`).join('\n');
+  try{await navigator.clipboard.writeText(t);toast('Copied. Paste it to Claude.')}catch(e){toast('Copy was blocked by the browser')}};
+
+/* ---------- badge ---------- */
+function drawBadge(){$('badge').innerHTML=FETCHED?`<i></i><span>Live · City page saved ${esc(ago(UPD))}</span>`:`<i style="background:var(--warn)"></i><span>Offline copy · ${esc(ago(UPD))}</span>`}
+
+/* ---------- router ---------- */
+const VIEWS=['city','today','league','calendar','scores'];let view='city';
+function renderView(){drawBadge();if(view==='city')drawCityScreen();if(view==='today')drawToday();if(view==='league')drawLeague();if(view==='calendar')drawRoad();if(view==='scores')drawScores()}
+function route(){view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'city';
+  for(const v of VIEWS){$(v).classList.toggle('on',v===view);document.querySelector(`.tabs a[data-t="${v}"]`).classList.toggle('on',v===view)}
+  $('plates').style.display=view==='city'||view==='league'?'':'none';renderView();window.scrollTo(0,0)}
+addEventListener('hashchange',route);drawPlates();route();
+
+/* ---------- live: read the City page that sits next to this file ---------- */
+function loadLive(){fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{if(!t)return;
+  const m=t.match(/<script type="application\/json" id="state">([\s\S]*?)<\/script>/);if(!m)return;const S=JSON.parse(m[1]);
+  const c={};for(const cl in S.cities)c[cl]=S.cities[cl].districts||{};CITY=c;UPD=S.updated;FETCHED=Date.now();drawPlates();renderView()}).catch(()=>{})}
+loadLive();document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
+/* ---------- scores: kept on this phone ---------- */
+owner=true;try{saved=JSON.parse(localStorage.getItem('c2040scores')||'{}')}catch(e){saved={}}
+$('ewho').textContent='Tap a number to save it, tap again to clear. Scores stay on this phone only. Copy the list and paste it to Claude for the Mark Tracker.';
+$('eform').hidden=false;
+}
+
+</script></body></html>
