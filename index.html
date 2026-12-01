@@ -11,6 +11,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .ckh{margin:-2px 0 8px 26px;padding:8px 10px;border-radius:10px;background:#FFF6E5;border:1px solid #F3D7A6;font-size:13px;line-height:1.45;color:#5B4214}
 .ckh b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#B4690E;margin-bottom:2px}
 .ckh.ex{background:#EEF5FF;border-color:#C7DAF7;color:#1D3A66}.ckh.ex b{color:#1F5FB0}
+.rsb{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:12px 0;padding:12px 14px;border-radius:14px;background:#FFF6E5;border:1px solid #F3D7A6}.rsb b{display:block;color:#5B4214;font-size:14.5px}.rsb small{color:#6B5530;font-size:13px;line-height:1.4}.rsb .btn{flex:none}
 .evl{display:block;margin-top:4px;color:#2E5E3E}.evr{margin-top:6px;padding:8px 10px;border-radius:10px;background:#F3F0FA;display:flex;flex-direction:column;gap:2px}.evr b{font-size:12.5px;color:#4B3B8F}.evp{margin-top:14px}
 .rf{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--soft);display:flex;flex-direction:column;gap:8px}
 .rf h3{margin:0;font:700 15px var(--f-disp);color:var(--navy)}
@@ -646,6 +647,13 @@ function nlSvg(nl){const W=340,y=34,x=n=>20+(n-6)*(W-40)/12;let sh="";if(nl.dir=
  let t="";for(let n=6;n<=18;n++)t+=`<line x1="${x(n)}" y1="${y-6}" x2="${x(n)}" y2="${y+6}" stroke="#56677C" stroke-width="1.5"/>`+(n%2===0?`<text x="${x(n)}" y="${y+24}" font-size="13" text-anchor="middle" fill="#1E2430" font-family="monospace">${n}</text>`:"");
  const dot=nl.dot?`<circle cx="${x(12)}" cy="${y}" r="8" fill="${nl.dot==="closed"?"#C62828":"#fff"}" stroke="#C62828" stroke-width="3"/>`:"";
  const d=el("div",{class:"nlsvg"});d.innerHTML=`<svg viewBox="0 0 ${W} 66" role="img" aria-label="Number line"><line x1="10" y1="${y}" x2="${W-10}" y2="${y}" stroke="#56677C" stroke-width="2"/>${t}${sh}${dot}</svg>`;return d}
+/* a final station saved in the class city, but this device's copy now fails a check: offer to bring the saved answers back */
+function restoreBox(){if(!D)return null;const sv=STATE.cities[D.cl]&&STATE.cities[D.cl].districts[D.g];if(!sv||!sv.L)return null;
+ const allOk=a=>a.length&&a.every(x=>x[0]);const cl=checks(D);const sd=blank(D.g,D.cl);for(const k in sd)if(sv[k]!=null)sd[k]=JSON.parse(JSON.stringify(sv[k]));const cs=checks(sd);
+ const bad=[1,2,3,4].filter(n=>sv.L[n]&&sv.L[n].fin&&!allOk(cl[n])&&allOk(cs[n]));if(!bad.length)return null;
+ const nm=bad.length>1?`Stations ${bad.join(" and ")}`:`Station ${bad[0]}`;
+ return el("div",{class:"rsb"},el("div",{},el("b",{},`${nm}: this device's copy does not match your saved final code`),el("small",{},"Your teacher already saved this station with every check passing. An answer was changed on this device afterwards. Your marks use the saved code.")),
+  el("button",{class:"btn sm",onclick:()=>{bad.forEach(n=>LAYF[n].forEach(k=>{if(sv[k]!=null)D[k]=JSON.parse(JSON.stringify(sv[k]))}));save();note=`${nm}: your saved answers are back on this device.`;renderMine()}},"Use our saved answers"))}
 function renderMine(){const p=$("#pane-mine");p.innerHTML="";
  p.append(el("div",{class:"sec"},el("h2",{},"My district"),el("p",{class:"lede"},"The Recorder types while sharing their screen in Teams. Everyone checks. Your work stays on this device until you send your code."),
   classPick(),
@@ -657,7 +665,7 @@ function renderMine(){const p=$("#pane-mine");p.innerHTML="";
   ...ROLES.map(([k,lab])=>el("label",{class:"fld"},el("span",{},k==="rep"?"Reporter (teams of 5)":lab),inp("r-"+k,D.r[k],v=>D.r[k]=v,{maxlength:"24",placeholder:"name"})))));
  p.append(el("div",{class:"card"},el("div",{class:"who"},el("span",{id:"bigemb"}),el("div",{},el("h3",{id:"whoname"},""),el("small",{},`${D.cl} · Team ${D.g} · tiles ${tileName(D.g,0)}–${tileName(D.g,9)}`+((RESV[D.g]||[]).length?` · lake ${RESV[D.g].join(", ")}`:"")))),el("div",{class:"badges",id:"badges",style:"margin-top:10px"}),(()=>{const a=awChips(D.cl,String(D.g),true);return a?el("div",{class:"awrow"},el("small",{},"Team awards (from your saved codes)"),a):null})()));
  const c=checks(D);
- p.append(el("div",{class:"stabs",role:"tablist"},...[[1,"Shape the land","Integers"],[2,"Choose the zones","Fractions"],[3,"Raise the buildings","Expressions"],[4,"City rules","Inequalities"]].map(([n,a,b])=>el("button",{class:"stb","aria-selected":station===n,style:`--u:${UCOL[n-1]};--ut:${UT[n-1]}`,onclick:()=>{station=n;note="";renderMine()}},el("small",{},`Station ${n} · ${b}`),el("b",{},a),el("i",{},"")))));
+ {const rb=restoreBox();if(rb)p.append(rb)}p.append(el("div",{class:"stabs",role:"tablist"},...[[1,"Shape the land","Integers"],[2,"Choose the zones","Fractions"],[3,"Raise the buildings","Expressions"],[4,"City rules","Inequalities"]].map(([n,a,b])=>el("button",{class:"stb","aria-selected":station===n,style:`--u:${UCOL[n-1]};--ut:${UT[n-1]}`,onclick:()=>{station=n;note="";renderMine()}},el("small",{},`Station ${n} · ${b}`),el("b",{},a),el("i",{},"")))));
  p.append(el("details",{class:"ex"},el("summary",{},EX[station][0]),el("p",{},EX[station][1])));
  const res=RESV[D.g]||[];const names=[...Array(10)].map((_,k)=>tileName(D.g,k));
  p.append(el("div",{class:"gridwrap"},el("div",{class:"tg"},...names.map((nm,k)=>{const lake=res.includes(nm);const z=D.z[k];
